@@ -24,13 +24,19 @@ ymm_4_fp       16     16               8.01
 
 ## What it looks like
 
-Sapphire and Emerald Rapids run at or close to full speed for about 1,000 cycles, then stop for about 60, and repeat. Granite Rapids stops for about 120, and runs somewhat below full speed in between:
+Sapphire and Emerald Rapids run at or close to full speed for about 1,000 cycles, then stop completely:
 
-![Vector loads per cycle over 3,400 cycles on Sapphire, Emerald and Granite Rapids: level, with a deep dip about every 1,000 cycles](servers.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="servers-dark.png">
+  <img src="servers-light.png" alt="Vector loads per cycle over 2,000 cycles on Sapphire and Emerald Rapids: level near 2, with an empty gap of about 128 cycles about every 1,140 cycles">
+</picture>
 
-Alder Lake and Ice Lake do the same on a shorter scale. Here the time of every single iteration was recorded, so the stops show as real gaps:
+Alder Lake and Ice Lake do the same on a shorter scale:
 
-![Vector loads per cycle over 240 cycles on Alder Lake and Ice Lake: full speed with empty gaps, and no gaps once a floating-point add is in the loop](hosts.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="hosts-dark.png">
+  <img src="hosts-light.png" alt="Vector loads per cycle over 240 cycles on Alder Lake and Ice Lake: full speed with empty gaps, and no gaps once a floating-point add is in the loop">
+</picture>
 
 [Run it as a benchmark in Compiler Explorer](https://godbolt.org/z/MKsPc99T9)
 
@@ -42,7 +48,7 @@ Cycles per iteration, 8.00 is full speed:
 |---|---:|---:|---:|---:|---:|
 | Alder Lake P-core (i7-12650H) | **10.41** | 8.01 | | | |
 | Ice Lake server (Xeon Gold 6314U, Platinum 8375C) | 8.00 | 8.00 | **14.18** | **14.18** | **14.18** |
-| Sapphire Rapids (Xeon Platinum 8488C) | **9.16** | 8.01 to **9.24** | 8.00 | **9.17** | 8.02 |
+| Sapphire Rapids (Xeon Platinum 8488C) | **9.16** | 8.01 to **9.24** | 8.00 | **9.17 to 9.30** | 8.02 |
 | Emerald Rapids (Xeon Platinum 8559C) | **9.15** | 8.06 | 8.00 | **9.19** | 8.03 |
 | Granite Rapids (Xeon 6975P-C), approximate | **8.4** | **8.2 to 8.6** | 8.00 | **11.4** | **9.5** |
 | Zen 3 (Ryzen 7 7735U, EPYC 7R13) | 8.00 | 8.00 | | | |
@@ -55,7 +61,8 @@ Zen 4 has no stops: it does one 512-bit load per cycle, so every `zmm` loop take
 |---|---|
 | Ice Lake server | A fixed window of 128 cycles with a fixed budget. With 512-bit loads only, the budget is 144 loads; the rest of the window is empty. The windows follow a clock of their own, whenever the loop starts. |
 | Alder Lake P-core | Well over the limit: about 64 to 72 cycles running, then 8 to 32 stopped, almost always a multiple of 4. No fixed window. |
-| Sapphire, Emerald and Granite Rapids | Just over the limit: one stop of about 60 cycles after about 1,000, counted from the start of the heavy work. Well over it: about 65 to 70 cycles running, then about 14 stopped. |
+| Sapphire and Emerald Rapids | Long stops of 64 cycles (`ymm_4`) or 128 (`zmm_3`). From the end of one to the start of the next: about 1,010 to 1,055 cycles on average. Shorter stops, mostly 8 to 23 cycles, come in between. In loops well over the limit the short stops take over: about 65 to 70 cycles running, then about 14 stopped. |
+| Granite Rapids | From timing only: a stop of about 120 cycles after about 1,000, and somewhat below full speed in between. |
 
 ## Seeing the stops with perf
 
@@ -73,10 +80,22 @@ On a server, use `cpu` in place of `cpu_core`. Results:
 | Alder Lake, `ymm_4` | 9.36 G | 2.10 G (22 %) | 136.7 M | 68, of which 15 empty |
 | Alder Lake, `ymm_4_fp` | 9.17 G | 0.002 G (0 %) | 0.2 M | |
 | Ice Lake server, `zmm_0` | 4.73 G | 2.00 G (42 %) | 39.3 M | 120, of which 51 empty |
+| Sapphire Rapids, `ymm_4` | | (12 %) | | 195, of which 24 empty |
+| Sapphire Rapids, `ymm_4_fp` | | (0 %) | | |
+| Emerald Rapids, `zmm_3` | | (12 %) | | 95, of which 11 empty |
 
 These are averages. Other short gaps count as stretches too, so the true period can be a little longer.
 
-`./stops time LOOP` needs no counters. It times runs of 1, 2, 3 and so on up to 400 iterations, each after a quiet stretch, and prints when each iteration ends. The first graph was made from its output.
+`./stops time LOOP` needs no counters. It times runs of 1, 2, 3 and so on up to 400 iterations, each after a quiet stretch, and prints when each iteration ends.
+
+The graphs come from the processor's branch records, which hold the exact cycles between the last 32 branches:
+
+```
+perf record -e cpu/cycles/u -c 1000003 -j any,u ./stops spin zmm_3
+perf script -F brstack
+```
+
+With one branch per iteration, 32 records cover only about 250 cycles. For the server graph the loop body was repeated eight times per branch, so each record covers 64 cycles of work and a gap is placed to within 64 cycles. The smaller AWS instances do not offer branch records, so this was done on bare metal ones.
 
 ## How it measures
 
@@ -96,8 +115,8 @@ It is not the [throttling during license changes](https://arxiv.org/abs/2106.050
 ## Limits
 
 * Few machines: one or two of each kind.
-* On the newer servers the long stops are about 1,080 cycles apart. That would fit 1,024 cycles of running plus the stop, but it is not proven.
-* Granite Rapids is also slow for its first 200 cycles or so in the graph. This may be a power license change; it was not checked.
-* Sapphire Rapids ran `ymm_4_fp` at 8.01 on some machines and at 9.24 on another. The reason is unknown.
+* On Sapphire and Emerald Rapids the time between long stops is close to 1,024 cycles, but that number is not proven.
+* Granite Rapids was only timed, on a virtual machine; there are no branch records or counters for it. It is also slow for its first 200 cycles or so, which may be a power license change.
+* Sapphire Rapids ran `ymm_4_fp` at 8.01 on some machines and at 9.24 on others. On one that gave 9.24, the same loop took 8.00 when it ran without a break, so the short runs of the table seem to cause it. The reason is unknown.
 * Close to the limit, some loops stop and slightly heavier ones do not. The reason is unknown.
 * The events are for Intel cores of these generations. Linux on x86-64 only.
