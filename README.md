@@ -2,15 +2,15 @@
 
 On recent Intel cores, a loop with enough vector work does not just run a little slower. It runs at full speed, stops for a short time, and starts again, over and over. The loops here need 8 cycles per iteration and have all their data in the L1 cache, and still take up to 14.
 
-A stop here is a stretch of cycles in which the core sends nothing at all to its execution units.
+A stop here is a stretch of cycles in which a hardware thread sends nothing at all to the execution units.
 
-`stops.cpp` shows this on your machine. It needs x86-64 Linux with AVX2, and GCC or Clang:
+`stops.cpp` shows this on your machine. It needs x86-64 Linux with AVX2 (AVX-512 for the `zmm` loops), and GCC or Clang:
 
 ```
 g++ -O2 stops.cpp -o stops && ./stops
 ```
 
-On a processor with P-cores and E-cores, choose a P-core: `taskset -c 4 ./stops`.
+On a processor with P-cores and E-cores, choose a P-core, for example with `taskset -c 4 ./stops`. `/sys/bus/event_source/devices/cpu_core/cpus` lists them.
 
 Alder Lake P-core (i7-12650H):
 
@@ -45,7 +45,7 @@ Alder Lake and Ice Lake do the same on a shorter scale:
   <img src="hosts-light.png" alt="Vector loads per cycle over 240 cycles on Alder Lake and Ice Lake: full speed with empty gaps, and no gaps once a floating-point add is in the loop">
 </picture>
 
-Both are drawn from [branch records](#recording-the-stops), which say how long each piece of work took. The time beyond what the work needs is drawn as a gap.
+Both are drawn from [branch records](#recording-the-stops), which say how long each piece of work took. The time beyond what the work needs is drawn as a gap, if it is at least 10 cycles (first graph) or 4 (second). So the graphs are reconstructions: the records do not say where within a piece of work the gap lies, or that it is one unbroken stop.
 
 ## Results
 
@@ -64,13 +64,15 @@ Cycles per iteration, median of two or three runs. 8.00 is full speed:
 
 The `ymm_4_fp` result on Sapphire Rapids belongs to the short runs of this program. In one long run on the same machine, the loop took 8.00. The reason is unknown.
 
-No stops were found on Zen 4. Its `ymm` loops all take 8.4 to 8.5, light or heavy, and its `zmm` loops fit one 512-bit load per cycle.
+This test does not work on Zen 4. Its `ymm_0` already takes 8.4 cycles and its `zmm` loops fit one 512-bit load per cycle, so small stops could hide in the numbers. The heavier loops take no longer than the light ones.
 
 | Core | Pattern |
 |---|---|
 | Ice Lake server | A window of 128 cycles with a budget of 144 512-bit loads. In `zmm_0` the core runs for about 72 cycles and stops for about 56. The windows follow a clock of their own, whenever the loop starts. |
 | Alder Lake P-core | Well over the limit: mostly about 60 to 72 cycles running, then 8 to 32 stopped, almost always a multiple of 4. No fixed window found. |
-| Sapphire and Emerald Rapids | Long stops of about 64 or 128 cycles, roughly every 1,100. From the end of one to the start of the next it is about 1,010 to 1,055 cycles on average. Shorter stops, mostly under 24 cycles, come in between. In loops well over the limit the short ones take over: about 65 to 70 cycles running, then about 14 stopped. |
+| Sapphire and Emerald Rapids | Long stops of about 64 or 128 cycles. From the end of one to the start of the next it is about 1,000 to 1,090 cycles on average, or 900 in `zmm_3` if the few 64s between its 128s count as well. Shorter stops come in between. In loops well over the limit the short ones take over: about 65 to 70 cycles running, then 12 to 16 stopped. |
+
+`data/gaps.py` prints the server numbers from 600 recordings of each loop.
 
 ## In real code
 
@@ -94,9 +96,9 @@ One rule fits the loops on Alder Lake, Sapphire Rapids and Emerald Rapids: each 
 | License | Alder Lake | Sapphire and Emerald Rapids | Seen with |
 |---|---:|---:|---|
 | 1 | 23.1 | 26.3 | 256-bit integer work, 512-bit loads alone |
-| 2 | not reached | not reached | light loops |
+| 2 | no stops in 38 loops | not fitted | light loops |
 | 3 | 33.5 | 34.0 | 256-bit floating point, heavier 512-bit integer work |
-| 4 | | at least 43 | 512-bit floating point |
+| 4 | | not fitted | 512-bit floating point |
 
 | Instruction | Alder Lake | Sapphire and Emerald Rapids |
 |---|---:|---:|
@@ -118,20 +120,22 @@ For the loops above, that gives:
 | `zmm_2` | | | 32.4, 34.0 | full speed |
 | `zmm_3` | | | 38.4, 34.0 | **stops** |
 
-`zmm_3_fp` runs at full speed because its floating-point add brings license 4.
+`zmm_3_fp` runs at full speed. Its floating-point add brings license 4.
 
 How far to trust this:
 
 * The numbers were fitted on 726 loops (Alder Lake) and 585 (the servers), then checked on random mixes that are not among them. The rule was right for 340 of 365 on Alder Lake, 324 of 344 on Sapphire Rapids and 302 of 323 on Emerald Rapids. All misses were within 2 of the limit.
 * The rule takes the license from the counters. It does not predict which license a loop gets.
-* For the servers, only loops in which both machines agree were used for the fit. A few much lighter loops had single stops that the rule does not explain, such as `zmm_1` on Sapphire Rapids (8.7).
+* For the servers, only loops in which both machines agree were used for the fit.
+* Licenses 2 and 4 on the servers have too few loops with stops for a limit: 1 of 84 and 2 of 163 loops at license 2 (Sapphire, Emerald Rapids), 7 of 378 and 8 of 380 at license 4. Most of these stopped on one of the two machines only, and much heavier loops did not stop. Many lose about 6 % of the cycles, as much as one stop of 64 cycles every 1,100. The reason is unknown.
+* The same can happen to `zmm_1` on Sapphire Rapids. It took 8.7 cycles in the table and had a stop every 1,050 cycles in a longer run, but none when it ran as part of the sweep.
 * The limits include the scalar instructions of these loops, so they are not exact for others.
-* At license 4, loops with 512-bit integer adds never got heavy enough to stop regularly, so 43 is only a lower bound. Loops with 14 or 16 multiplies or multiply-adds did stop.
+* Six loops with 10 to 16 512-bit multiplies or multiply-adds showed none of the four licenses. All six stopped, on both machines.
 * The licenses were read with event `0x28` and unit masks `0x02`, `0x04`, `0x08` and `0x10`. That the last one means license 4 is an inference; `perf` does not name it on Alder Lake.
 
 **Ice Lake: the license makes no difference.** The data fit the same budget of 144 512-bit loads per 128 cycles at both licenses that 512-bit code uses, with or without integer and floating-point operations. Loops with only 128-bit and 256-bit instructions never stopped.
 
-`data/limits-*.csv` has every loop, and `data/fit.py` prints the numbers above.
+`data/limits-*.csv` has every loop of these sweeps. They are other loops than the ones in `stops.cpp`, some with the same mix of instructions. `data/fit.py` prints the numbers above.
 
 ## Seeing the stops with perf
 
@@ -142,7 +146,7 @@ E=event=0xb1,umask=0x1,cmask=1,inv=1
 taskset -c 4 perf stat -e cpu_core/cycles/u,cpu_core/$E/u,cpu_core/$E,edge=1/u,cpu_core/event=0x28,umask=0x2/u,cpu_core/event=0x28,umask=0x8/u ./stops spin ymm_4
 ```
 
-On a server, use `cpu` in place of `cpu_core`. Results:
+On a server, use `cpu` in place of `cpu_core`. Ice Lake also has other unit masks for its three licenses: `0x07`, `0x18` and `0x20`. Results:
 
 | | empty cycles | cycles per empty stretch |
 |---|---:|---:|
@@ -165,9 +169,9 @@ perf record -e cpu/cycles/u -c 1000003 -j any,u ./stops8 spin zmm_3
 perf script -F brstack | ./plot.py read
 ```
 
-This prints one line per sample: the cycles of each piece of work, 64 at full speed. The server graph uses eight copies, the other one a single copy. `./plot.py` draws both from `data/records.json`.
+This prints one line per sample: the cycles of each piece of work, 64 at full speed. Samples with other branches or missing cycle counts are left out. The server graph uses eight copies, the other one a single copy. `./plot.py` draws both from `data/records.json` and needs Python 3 with Matplotlib.
 
-A gap can lie anywhere within its piece of work. That the long ones are single stops shows in recordings with one copy: there, one iteration of 8 cycles sometimes takes 72 or 136. The number of copies also changes the pattern a little: `zmm_3` stops for about 128 cycles with eight copies, and mostly for about 64 with one.
+With one copy, one iteration of 8 cycles sometimes takes 72 or 136. So the long gaps fall within a single iteration, though the records cannot show whether they are unbroken. The number of copies also changes the pattern a little: `zmm_3` stops for about 128 cycles with eight copies, and mostly for about 64 with one.
 
 The smaller AWS instances do not offer branch records, so the servers were recorded on bare metal ones.
 
@@ -175,9 +179,9 @@ The smaller AWS instances do not offer branch records, so the servers were recor
 
 Each iteration has a chain of eight `not` instructions, which takes 8 cycles, and 16 vector loads. In `ymm_0` to `ymm_4` and `zmm_0` to `zmm_3`, more and more of the loads also add.
 
-The table needs no cycle counter, so it is an estimate: every short run is compared with a run of the bare chain right after it, on the assumption that the clock frequency is the same. Then comes a loop of ordinary instructions; if that is slow, another program is on the core and the run is dropped. `./stops time LOOP` prints how long runs of 1 to 400 iterations take, each after a quiet stretch.
+The table needs no cycle counter, so it is an estimate: every short run is compared with a run of the bare chain right after it, on the assumption that the clock frequency is the same. Then comes a loop of ordinary instructions; if that is slow, another program is on the core and the run is dropped. `./stops time LOOP` prints how long runs of 1 to 400 iterations take, each after a quiet stretch. These are estimated cycles of the whole call.
 
-The server rows, and those of the other AWS machines, come from an earlier version of the program. On Alder Lake, Ice Lake and Zen 3+ the two versions agree within 0.07 cycles.
+The server rows, and those of the other AWS machines, come from an earlier version of the program. On Alder Lake, Ice Lake and Zen 3+ the two versions agree within 0.07 cycles (`data/versions.txt`).
 
 ## What this probably is
 
@@ -193,7 +197,7 @@ It is not the [throttling during license changes](https://arxiv.org/abs/2106.050
 ## Limits
 
 * Few machines: one or two of each kind.
-* On Sapphire and Emerald Rapids the time between long stops is close to 1,024 cycles, but that number is not proven.
+* On Sapphire and Emerald Rapids the time between long stops is not far from 1,024 cycles, but a fixed period is not proven.
 * Close to the limit, some loops stop and slightly heavier ones do not. The reason is unknown.
 * Real loops were measured on Alder Lake only.
 * The events are for Intel cores of these generations.

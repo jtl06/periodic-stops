@@ -43,6 +43,9 @@
 #ifndef COPIES
 #define COPIES 1
 #endif
+#if COPIES < 1
+#error "COPIES must be at least 1"
+#endif
 #define STR2(x) #x
 #define STR(x) STR2(x)
 
@@ -122,7 +125,7 @@ static double median(std::vector<double> v) {
   return v[v.size() / 2];
 }
 
-// Cycles per iteration, estimated without a cycle counter: each short run of the loop is compared
+// Cycles per copy of the loop body (per iteration with one copy), estimated without a cycle counter: each short run of the loop is compared
 // with a run of the bare chain (8 cycles per iteration) right after it, so the clock frequency should
 // be the same. Then comes a loop of three instructions a cycle without vectors: if it takes more than
 // 8 cycles, another program is using the core and the run is dropped. Returns 0 if almost none is left.
@@ -179,7 +182,9 @@ static void timeline(const Loop &l) {
       uint64_t c = now();
       t[n].push_back(4096.0 * COPIES * double(b - a) / double(c - b));
     }
-  printf("%s\niteration median p10 p90\n", l.name);
+  printf("%s, estimated cycles of a whole call\n", l.name);
+  if (COPIES > 1) printf("one iteration is %d copies of the body\n", COPIES);
+  puts("iterations median p10 p90");
   for (int n = 1; n <= most; n++) {
     std::sort(t[n].begin(), t[n].end());
     printf("%d %.1f %.1f %.1f\n", n, t[n][runs / 2], t[n][runs / 10], t[n][runs * 9 / 10]);
@@ -235,7 +240,8 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-  printf("%-10s %6s %6s %18s\n", "loop", "loads", "adds", "cycles/iteration");
+  if (COPIES > 1) printf("%d copies of the body per iteration; the numbers are for one copy\n", COPIES);
+  printf("%-10s %6s %6s %18s\n", "loop", "loads", "adds", COPIES > 1 ? "cycles/copy" : "cycles/iteration");
   const int adds[] = {0, 0, 4, 8, 12, 16, 17, 0, 4, 8, 12, 13}; // the fp loops: one of them floating point
   bool dropped = false, narrow = false;
   for (size_t i = 0; i < sizeof loops / sizeof *loops; i++) {
@@ -248,6 +254,6 @@ int main(int argc, char **argv) {
     narrow |= i == 1 && c > 8.2;
   }
   if (dropped) puts("- : no result, probably because another program is using this core. Try again.");
-  if (narrow) puts("ymm_0 is slow: this core does not reach two 256-bit loads a cycle, so the loops do not show stops.");
+  if (narrow) puts("ymm_0 is already slower than 8 cycles here, so these numbers cannot tell whether the heavier loops stop.");
 }
 #endif
