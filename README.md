@@ -22,7 +22,7 @@ ymm_4_fp       16     16               8.01
 
 `ymm_4_fp` is `ymm_4` with one `vaddps` added per iteration. **More work, and it is back at full speed.**
 
-The likely reason is the power license. An Intel core has a few of these levels. Heavier instructions make it ask for a higher one, which prepares the core for a higher peak current, sometimes at a lower clock. The counters show that `ymm_4` runs at license 1 and `ymm_4_fp` at license 3. So the integer loop seems to stay at a low license with a low limit and gets stopped, while the floating-point instruction asks for a higher license with more room.
+The likely reason is the power license. An Intel core has a few of these levels. Heavier instructions make it ask for a higher one, which prepares the core for a higher peak current, sometimes at a lower clock. The counters show that `ymm_4` runs at license 1 and `ymm_4_fp` at license 3. So the integer loop stays at a low license with a low limit and gets stopped, while the floating-point instruction brings a higher license with [more room](#the-limit-at-each-license).
 
 ## What it looks like
 
@@ -61,6 +61,40 @@ Zen 4 has no stops: it does one 512-bit load per cycle, so every `zmm` loop take
 | Ice Lake server | A fixed window of 128 cycles with a fixed budget. With 512-bit loads only, the budget is 144 loads; the rest of the window is empty. The windows follow a clock of their own, whenever the loop starts. |
 | Alder Lake P-core | Well over the limit: about 64 to 72 cycles running, then 8 to 32 stopped, almost always a multiple of 4. No fixed window. |
 | Sapphire and Emerald Rapids | Long stops of 64 cycles (`ymm_4`) or 128 (`zmm_3`). From the end of one to the start of the next: about 1,010 to 1,055 cycles on average. Shorter stops, mostly 8 to 23 cycles, come in between. In loops well over the limit the short stops take over: about 65 to 70 cycles running, then about 14 stopped. |
+
+## The limit at each license
+
+**Alder Lake: license 3 allows about 1.45 times as much as license 1.** About 800 loops with different mixes of loads and operations fit one rule: each instruction has a weight, and the core starts to stop when the sum goes over the limit of its license.
+
+| License | Limit per cycle, in 256-bit loads | Per iteration of 8 cycles |
+|---|---:|---:|
+| 1 | 2.85 | 22.8 |
+| 2 | not reached | |
+| 3 | 4.1 | 33.0 |
+
+| Instruction | Weight |
+|---|---:|
+| 256-bit load | 1 |
+| 256-bit integer add | 0.77 |
+| 256-bit floating-point add | 0.63 |
+| 256-bit floating-point multiply, multiply-add | 0.84, 0.82 |
+| 128-bit load | 0.63 |
+| 128-bit integer add | 0.46 |
+
+For the loops above, that gives:
+
+| Loop | Weight | Limit | |
+|---|---:|---:|---|
+| `ymm_2` | 22.2 | 22.8 | full speed |
+| `ymm_3` | 25.2 | 22.8 | stops |
+| `ymm_4` | 28.3 | 22.8 | stops |
+| `ymm_4_fp` | 28.9 | 33.0 | full speed |
+
+With the weights and limits fixed, the rule was right about 221 of 240 new random loops. The 19 others were all within 1.0 of the limit. The limits include the scalar instructions of the loop, so they are not exact for other loops. License 2 only appeared in loops far too light to stop.
+
+**Ice Lake: the license makes no difference.** The budget there is the same 144 512-bit loads per 128 cycles at both licenses that 512-bit code uses, and adding integer or floating-point operations does not change it. Loops with 128-bit and 256-bit instructions never stopped.
+
+The programs for this sweep are not in this repository.
 
 ## Seeing the stops with perf
 
