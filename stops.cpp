@@ -1,7 +1,7 @@
 // stops.cpp: shows the periodic stops of recent Intel cores in dense vector loops.
 //
 //   g++ -O2 stops.cpp -o stops && ./stops            table: cycles per iteration of each loop
-//   ./stops trace ymm_4                              times of consecutive 64-cycle pieces
+//   ./stops time ymm_4                               when each iteration ends, from a quiet start
 //   ./stops spin ymm_4                               runs one loop for 2 seconds, for perf stat
 //
 // With Google Benchmark: g++ -O2 -DUSE_GOOGLE_BENCHMARK stops.cpp -lbenchmark -lpthread
@@ -38,16 +38,13 @@
 #define LOOP(name, body)                                                                           \
   /* void name(data, iterations) */                                                                \
   ".globl " name "\n.p2align 6\n" name ":\n vpxor xmm14, xmm14, xmm14\n.p2align 6\n"               \
-  "1:\n" body "\n dec rsi\n jnz 1b\n vzeroupper\n ret\n"                                           \
-  /* void name_t(data, pieces, stamps): a time stamp after every 8 iterations */                   \
-  ".globl " name "_t\n.p2align 6\n" name "_t:\n mov r8, rdx\n vpxor xmm14, xmm14, xmm14\n"         \
-  ".p2align 6\n1:\n.rept 8\n" body "\n.endr\n"                                                     \
-  " rdtsc\n mov [r8], eax\n add r8, 4\n dec rsi\n jnz 1b\n vzeroupper\n ret\n"
+  "1:\n" body "\n dec rsi\n jnz 1b\n vzeroupper\n ret\n"
 
 asm(".intel_syntax noprefix\n.text\n" LOADS
     LOOP("chain", ".rept 8\n not rax\n.endr")
     LOOP("scalar", ".rept 8\n not rax\n nop\n nop\n nop\n.endr")
     LOOP("ymm_0", "BODY ymm vmovdqa 96 0 0 0 0 0")
+    LOOP("ymm_1", "BODY ymm vmovdqa 96 1 0 0 0 0")
     LOOP("ymm_2", "BODY ymm vmovdqa 96 1 0 1 0 0")
     LOOP("ymm_3", "BODY ymm vmovdqa 96 1 1 1 0 0")
     LOOP("ymm_4", "BODY ymm vmovdqa 96 1 1 1 1 0")
@@ -59,11 +56,11 @@ asm(".intel_syntax noprefix\n.text\n" LOADS
     LOOP("zmm_3_fp", "BODY zmm vmovdqa64 128 1 1 1 0 1")
     ".att_syntax prefix\n");
 
-#define LOOPS(X) X(chain) X(ymm_0) X(ymm_2) X(ymm_3) X(ymm_4) X(ymm_4_fp) \
+#define LOOPS(X) X(chain) X(ymm_0) X(ymm_1) X(ymm_2) X(ymm_3) X(ymm_4) X(ymm_4_fp) \
                  X(zmm_0) X(zmm_1) X(zmm_2) X(zmm_3) X(zmm_3_fp)
 
 extern "C" {
-#define X(n) void n(const void *, long); void n##_t(const void *, long, uint32_t *);
+#define X(n) void n(const void *, long);
 LOOPS(X)
 #undef X
 void scalar(const void *, long);
@@ -72,10 +69,9 @@ void scalar(const void *, long);
 struct Loop {
   const char *name;
   void (*run)(const void *, long);
-  void (*trace)(const void *, long, uint32_t *);
 };
 static const Loop loops[] = {
-#define X(n) {#n, n, n##_t},
+#define X(n) {#n, n},
     LOOPS(X)
 #undef X
 };
@@ -132,6 +128,29 @@ int main(int argc, char **argv) {
 }
 #else
 
+// When does each iteration end? Runs of 1, 2, 3, ... iterations, each after a quiet stretch
+// of 4,096 cycles or a little more. Prints cycles since the start: median, 10 % and 90 % of 640 runs.
+static void timeline(const Loop &l) {
+  const int most = 400, runs = 640;
+  static std::vector<double> t[most + 1];
+  l.run(data, 200000);
+  for (int i = 0; i < runs; i++)
+    for (int n = 1; n <= most; n++) {
+      chain(data, 512 + i % 128);
+      uint64_t a = now();
+      l.run(data, n);
+      uint64_t b = now();
+      chain(data, 512);
+      uint64_t c = now();
+      t[n].push_back(4096 * double(b - a) / double(c - b));
+    }
+  printf("%s\niteration median p10 p90\n", l.name);
+  for (int n = 1; n <= most; n++) {
+    std::sort(t[n].begin(), t[n].end());
+    printf("%d %.1f %.1f %.1f\n", n, t[n][runs / 2], t[n][runs / 10], t[n][runs * 9 / 10]);
+  }
+}
+
 static void cpu_name() {
   unsigned r[13] = {}, a = 0, b = 0, c = 0, d = 0;
   for (unsigned i = 0; i < 3; i++)
@@ -158,16 +177,7 @@ int main(int argc, char **argv) {
         while (std::chrono::steady_clock::now() < end) l.run(data, 100000);
         return 0;
       }
-      const int n = 4096;
-      static uint32_t t[n], u[n];
-      for (int i = 0; i < 200; i++) l.trace(data, n, t);
-      chain_t(data, n, u);
-      std::vector<double> v;
-      for (int i = 1; i < n; i++) v.push_back(u[i] - u[i - 1]);
-      double tick = 64 / median(v);
-      printf("%s: cycles for each 8 iterations (64 at full speed)\n", l.name);
-      for (int i = n - 160; i < n; i++)
-        printf("%4.0f%s", (t[i] - t[i - 1]) * tick, (i - n) % 20 == -1 ? "\n" : "");
+      timeline(l);
       return 0;
     }
     fprintf(stderr, "no such loop, or not supported here\n");
@@ -175,7 +185,7 @@ int main(int argc, char **argv) {
   }
 
   printf("%-10s %6s %6s %18s\n", "loop", "loads", "adds", "cycles/iteration");
-  const int adds[] = {0, 0, 8, 12, 16, 16, 0, 4, 8, 12, 12};
+  const int adds[] = {0, 0, 4, 8, 12, 16, 16, 0, 4, 8, 12, 12};
   bool dropped = false, narrow = false;
   for (size_t i = 0; i < sizeof loops / sizeof *loops; i++) {
     if (!supported(loops[i])) continue;

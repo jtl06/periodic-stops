@@ -22,32 +22,40 @@ ymm_4_fp       16     16               8.01
 
 `ymm_4_fp` is `ymm_4` with one `vaddps` added per iteration. **More work, and it is back at full speed.** On this core the license counters show why: the floating-point instruction moves the core to a higher power license, which has a higher limit.
 
+## What it looks like
+
+Sapphire and Emerald Rapids run at or close to full speed for about 1,000 cycles, then stop for about 60, and repeat. Granite Rapids stops for about 120, and runs somewhat below full speed in between:
+
+![Vector loads per cycle over 3,400 cycles on Sapphire, Emerald and Granite Rapids: level, with a deep dip about every 1,000 cycles](servers.png)
+
+Alder Lake and Ice Lake do the same on a shorter scale. Here the time of every single iteration was recorded, so the stops show as real gaps:
+
+![Vector loads per cycle over 240 cycles on Alder Lake and Ice Lake: full speed with empty gaps, and no gaps once a floating-point add is in the loop](hosts.png)
+
+[Run it as a benchmark in Compiler Explorer](https://godbolt.org/z/MKsPc99T9)
+
 ## Results
 
 Cycles per iteration, 8.00 is full speed:
 
 | Core | `ymm_4` | `ymm_4_fp` | `zmm_0` | `zmm_3` | `zmm_3_fp` |
 |---|---:|---:|---:|---:|---:|
-| Zen 3 (Ryzen 7 7735U, EPYC 7R13) | 8.00 | 8.00 | | | |
-| Ice Lake server (Xeon Gold 6314U, Platinum 8375C) | 8.00 | 8.00 | **14.18** | **14.18** | **14.18** |
 | Alder Lake P-core (i7-12650H) | **10.41** | 8.01 | | | |
-| Sapphire Rapids (Xeon Platinum 8488C) | **9.17** | 8.01 | 8.01 | **9.17** | 8.02 |
+| Ice Lake server (Xeon Gold 6314U, Platinum 8375C) | 8.00 | 8.00 | **14.18** | **14.18** | **14.18** |
+| Sapphire Rapids (Xeon Platinum 8488C) | **9.16** | 8.01 to **9.24** | 8.00 | **9.17** | 8.02 |
+| Emerald Rapids (Xeon Platinum 8559C) | **9.15** | 8.06 | 8.00 | **9.19** | 8.03 |
+| Granite Rapids (Xeon 6975P-C), approximate | **8.4** | **8.2 to 8.6** | 8.00 | **11.4** | **9.5** |
+| Zen 3 (Ryzen 7 7735U, EPYC 7R13) | 8.00 | 8.00 | | | |
+| Zen 4 (EPYC 9R14) | 8.5 | 8.5 | 16 | 16 | 16 |
+| Zen 5 (EPYC 9R45) | 8.00 | 8.00 | 8.00 | 8.00 | 8.00 |
 
-What the stops look like, from cycle counters and branch records on a larger set of loops:
+Zen 4 has no stops: it does one 512-bit load per cycle, so every `zmm` loop takes 16, and its `ymm` loops all take the same 8.4 to 8.5, light or heavy. On Granite Rapids the timing gives higher numbers than the cycle counter gave for similar loops.
 
 | Core | Pattern |
 |---|---|
-| Ice Lake server | A fixed window of 128 cycles with a fixed budget. With 512-bit loads only, the budget is 144 loads; the rest of the window is empty. |
+| Ice Lake server | A fixed window of 128 cycles with a fixed budget. With 512-bit loads only, the budget is 144 loads; the rest of the window is empty. The windows follow a clock of their own, whenever the loop starts. |
 | Alder Lake P-core | Well over the limit: about 64 to 72 cycles running, then 8 to 32 stopped, almost always a multiple of 4. No fixed window. |
-| Sapphire, Emerald and Granite Rapids | Just over the limit: one stop of about 57 cycles roughly every 1,000. Well over it: about 65 to 70 cycles running, then about 14 stopped. |
-| Zen 3, Zen 4, Zen 5 | No such stops seen. |
-
-## In Compiler Explorer
-
-It works on [godbolt.org](https://godbolt.org), because the program needs only time stamps.
-
-* **Execution:** paste `stops.cpp` as C++, use GCC with `-O2`, and open an execution pane. Runs land on different machines, so look at the processor name in the first line: Ice Lake and Sapphire Rapids show the stops, the AMD machines do not. Run it again to get another machine. A `-` means another program was using the core.
-* **Benchmark:** add the Google Benchmark library and `-O2 -DUSE_GOOGLE_BENCHMARK`. When tested, these ran on Granite Rapids (Xeon 6975P-C). Read the `cycles_per_iteration` counter, not the time, which also depends on the clock frequency. It is approximate there: timing gives higher numbers than the cycle counter gave for similar loops, probably because the clock changes quickly.
+| Sapphire, Emerald and Granite Rapids | Just over the limit: one stop of about 60 cycles after about 1,000, counted from the start of the heavy work. Well over it: about 65 to 70 cycles running, then about 14 stopped. |
 
 ## Seeing the stops with perf
 
@@ -68,7 +76,7 @@ On a server, use `cpu` in place of `cpu_core`. Results:
 
 These are averages. Other short gaps count as stretches too, so the true period can be a little longer.
 
-`./stops trace LOOP` prints the time of consecutive 64-cycle pieces. The time stamps themselves cost 10 to 20 cycles and change the loop, so use it for a look, not for exact numbers.
+`./stops time LOOP` needs no counters. It times runs of 1, 2, 3 and so on up to 400 iterations, each after a quiet stretch, and prints when each iteration ends. The first graph was made from its output.
 
 ## How it measures
 
@@ -87,7 +95,9 @@ It is not the [throttling during license changes](https://arxiv.org/abs/2106.050
 
 ## Limits
 
-* Few machines: one or two of each kind. Emerald Rapids, Zen 4 and Zen 5 were measured with other loops, not with this program.
-* Whether the long period on the newer servers is exactly 1,024 cycles is open.
+* Few machines: one or two of each kind.
+* On the newer servers the long stops are about 1,080 cycles apart. That would fit 1,024 cycles of running plus the stop, but it is not proven.
+* Granite Rapids is also slow for its first 200 cycles or so in the graph. This may be a power license change; it was not checked.
+* Sapphire Rapids ran `ymm_4_fp` at 8.01 on some machines and at 9.24 on another. The reason is unknown.
 * Close to the limit, some loops stop and slightly heavier ones do not. The reason is unknown.
 * The events are for Intel cores of these generations. Linux on x86-64 only.
