@@ -1,16 +1,21 @@
 // stops.cpp: shows the periodic stops of recent Intel cores in dense vector loops.
 //
 //   g++ -O2 stops.cpp -o stops && ./stops            table: cycles per iteration of each loop
-//   ./stops time ymm_4                               when each iteration ends, from a quiet start
-//   ./stops spin ymm_4                               runs one loop for 2 seconds, for perf stat
+//   ./stops time ymm_4                               how long 1, 2, 3, ... iterations take, from a quiet start
+//   ./stops spin ymm_4                               runs one loop for 2 seconds, for perf
 //
+// -DCOPIES=8 repeats the body of each loop eight times per branch, so that branch records reach further.
 // With Google Benchmark: g++ -O2 -DUSE_GOOGLE_BENCHMARK stops.cpp -lbenchmark -lpthread
 //
 // Every loop has eight beats. A beat is one NOT in a dependency chain, so an iteration needs
 // at least 8 cycles, plus two vector loads from the L1 cache. The loops differ only in how many
 // of the 16 loads also add. All of it fits in 8 cycles, so a loop that takes longer was held back.
 //
-// Needs x86-64 Linux with AVX2; the zmm loops run only with AVX-512.
+// Needs x86-64 Linux with AVX2, and GCC or Clang without -masm=intel. The zmm loops run only with AVX-512.
+
+#if !defined(__x86_64__) || !defined(__linux__)
+#error "stops.cpp needs x86-64 Linux"
+#endif
 
 #include <algorithm>
 #include <chrono>
@@ -35,14 +40,20 @@
   ".irp n, 0, 4, 8, 12\n PAIR \\w \\mov \\step \\a \\b \\c \\d \\n\n.endr\n"                       \
   ".if \\fp\n vaddps \\w\\()5, \\w\\()14, \\w\\()14\n.endif\n.endm\n"
 
+#ifndef COPIES
+#define COPIES 1
+#endif
+#define STR2(x) #x
+#define STR(x) STR2(x)
+
 #define LOOP(name, body)                                                                           \
   /* void name(data, iterations) */                                                                \
   ".globl " name "\n.p2align 6\n" name ":\n vpxor xmm14, xmm14, xmm14\n.p2align 6\n"               \
-  "1:\n" body "\n dec rsi\n jnz 1b\n vzeroupper\n ret\n"
+  "1:\n.rept " STR(COPIES) "\n" body "\n.endr\n dec rsi\n jnz 1b\n vzeroupper\n ret\n"
 
 asm(".intel_syntax noprefix\n.text\n" LOADS
     LOOP("chain", ".rept 8\n not rax\n.endr")
-    LOOP("scalar", ".rept 8\n not rax\n nop\n nop\n nop\n.endr")
+    LOOP("scalar", ".rept 8\n not rax\n nop\n nop\n.endr")
     LOOP("ymm_0", "BODY ymm vmovdqa 96 0 0 0 0 0")
     LOOP("ymm_1", "BODY ymm vmovdqa 96 1 0 0 0 0")
     LOOP("ymm_2", "BODY ymm vmovdqa 96 1 0 1 0 0")
@@ -83,17 +94,38 @@ static bool supported(const Loop &l) {
   return __builtin_cpu_supports("avx2");
 }
 
-static uint64_t now() { unsigned x; return __rdtscp(&x); }
+// Everything before it has finished, and nothing after it has started.
+static uint64_t now() {
+  unsigned x;
+  uint64_t t = __rdtscp(&x);
+  _mm_lfence();
+  return t;
+}
+
+static bool has_rdtscp() {
+  unsigned a, b, c, d;
+  return __get_cpuid(0x80000001, &a, &b, &c, &d) && (d >> 27 & 1);
+}
+
+// Stays on the CPU it started on (choose one with taskset).
+static int pin() {
+  int cpu = sched_getcpu();
+  cpu_set_t set;
+  CPU_ZERO(&set);
+  if (cpu < 0 || cpu >= CPU_SETSIZE) return -1;
+  CPU_SET(cpu, &set);
+  return sched_setaffinity(0, sizeof set, &set) ? -1 : cpu;
+}
 
 static double median(std::vector<double> v) {
   std::nth_element(v.begin(), v.begin() + v.size() / 2, v.end());
   return v[v.size() / 2];
 }
 
-// Cycles per iteration without a cycle counter: each short run of the loop is compared with a run
-// of the bare chain (8 cycles per iteration) right after it, at the same clock frequency. Then
-// comes a loop of four instructions a cycle without vectors: if it takes more than 8 cycles, another
-// program is using the core and the measurement is dropped. Returns 0 if almost nothing is left.
+// Cycles per iteration, estimated without a cycle counter: each short run of the loop is compared
+// with a run of the bare chain (8 cycles per iteration) right after it, so the clock frequency should
+// be the same. Then comes a loop of three instructions a cycle without vectors: if it takes more than
+// 8 cycles, another program is using the core and the run is dropped. Returns 0 if almost none is left.
 static double cycles(const Loop &l) {
   const long n = 2048;
   const int runs = 4000;
@@ -117,19 +149,22 @@ static double cycles(const Loop &l) {
 #include <benchmark/benchmark.h>
 
 int main(int argc, char **argv) {
+  if (!has_rdtscp() || pin() < 0) return 1;
   for (const Loop &l : loops)
     if (supported(l))
       benchmark::RegisterBenchmark(l.name, [&l](benchmark::State &s) {
         for (auto _ : s) l.run(data, 4096);
-        s.counters["cycles_per_iteration"] = cycles(l); // the time also depends on the clock frequency
+        double c = cycles(l);
+        if (c > 0) s.counters["cycles_per_iteration"] = c; // the time also depends on the clock frequency
+        else s.SkipWithError("another program is using this core");
       });
   benchmark::Initialize(&argc, argv);
   benchmark::RunSpecifiedBenchmarks();
 }
 #else
 
-// When does each iteration end? Runs of 1, 2, 3, ... iterations, each after a quiet stretch
-// of 4,096 cycles or a little more. Prints cycles since the start: median, 10 % and 90 % of 640 runs.
+// How long do 1, 2, 3, ... iterations take? Every run is a separate call after a quiet stretch of 4,096
+// cycles or a little more. Prints estimated cycles, with the call itself: median, 10 % and 90 % of 640 runs.
 static void timeline(const Loop &l) {
   const int most = 400, runs = 640;
   static std::vector<double> t[most + 1];
@@ -142,7 +177,7 @@ static void timeline(const Loop &l) {
       uint64_t b = now();
       chain(data, 512);
       uint64_t c = now();
-      t[n].push_back(4096 * double(b - a) / double(c - b));
+      t[n].push_back(4096.0 * COPIES * double(b - a) / double(c - b));
     }
   printf("%s\niteration median p10 p90\n", l.name);
   for (int n = 1; n <= most; n++) {
@@ -160,24 +195,40 @@ static void cpu_name() {
          ((a >> 4) & 15) + ((a >> 12) & 0xf0));
 }
 
-int main(int argc, char **argv) {
-  int cpu = sched_getcpu();
-  cpu_set_t set;
-  CPU_ZERO(&set);
-  CPU_SET(cpu, &set);
-  sched_setaffinity(0, sizeof set, &set);
-  memset(data, 0, sizeof data);
-  cpu_name();
+// Hybrid processors: the E-cores report core type 0x20.
+static bool e_core() {
+  unsigned a, b, c, d;
+  return __get_cpuid_count(0x1a, 0, &a, &b, &c, &d) && a >> 24 == 0x20;
+}
 
-  if (argc == 3) {
+int main(int argc, char **argv) {
+  bool spin = argc == 3 && !strcmp(argv[1], "spin"), time = argc == 3 && !strcmp(argv[1], "time");
+  if (argc != 1 && !spin && !time) {
+    fprintf(stderr, "usage: %s [time LOOP | spin LOOP]\n", argv[0]);
+    return 2;
+  }
+  int cpu = pin();
+  if (cpu < 0) {
+    perror("cannot stay on one CPU");
+    return 1;
+  }
+  if (!__builtin_cpu_supports("avx2") || (!spin && !has_rdtscp())) {
+    fprintf(stderr, "this CPU has no AVX2 or no RDTSCP\n");
+    return 1;
+  }
+  cpu_name();
+  printf("CPU %d%s\n", cpu, e_core() ? ", an E-core: choose a P-core with taskset" : "");
+  fflush(stdout);
+
+  if (spin || time) {
     for (const Loop &l : loops) {
       if (strcmp(l.name, argv[2]) || !supported(l)) continue;
-      if (!strcmp(argv[1], "spin")) {
-        auto end = std::chrono::steady_clock::now() + std::chrono::seconds(2);
-        while (std::chrono::steady_clock::now() < end) l.run(data, 100000);
+      if (time) {
+        timeline(l);
         return 0;
       }
-      timeline(l);
+      auto end = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+      while (std::chrono::steady_clock::now() < end) l.run(data, 100000);
       return 0;
     }
     fprintf(stderr, "no such loop, or not supported here\n");
@@ -185,7 +236,7 @@ int main(int argc, char **argv) {
   }
 
   printf("%-10s %6s %6s %18s\n", "loop", "loads", "adds", "cycles/iteration");
-  const int adds[] = {0, 0, 4, 8, 12, 16, 16, 0, 4, 8, 12, 12};
+  const int adds[] = {0, 0, 4, 8, 12, 16, 17, 0, 4, 8, 12, 13}; // the fp loops: one of them floating point
   bool dropped = false, narrow = false;
   for (size_t i = 0; i < sizeof loops / sizeof *loops; i++) {
     if (!supported(loops[i])) continue;
@@ -196,7 +247,7 @@ int main(int argc, char **argv) {
     dropped |= !(c > 0);
     narrow |= i == 1 && c > 8.2;
   }
-  if (dropped) puts("- : no result, another program is using this core. Try again.");
-  if (narrow) puts("ymm_0 is slow: this core cannot do two 256-bit loads a cycle (Zen 1), or is shared.");
+  if (dropped) puts("- : no result, probably because another program is using this core. Try again.");
+  if (narrow) puts("ymm_0 is slow: this core does not reach two 256-bit loads a cycle, so the loops do not show stops.");
 }
 #endif

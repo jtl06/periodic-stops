@@ -1,0 +1,29 @@
+AMD EPYC 7R13 Processor (family 25, model 1)
+loop        loads   adds   cycles/iteration
+chain           0      0               7.98
+ymm_0          16      0               8.00
+ymm_1          16      4               8.00
+ymm_2          16      8               8.00
+ymm_3          16     12               8.00
+ymm_4          16     16               8.00
+ymm_4_fp       16     16               8.00
+AMD EPYC 7R13 Processor (family 25, model 1)
+loop        loads   adds   cycles/iteration
+chain           0      0               7.98
+ymm_0          16      0               8.00
+ymm_1          16      4               8.00
+ymm_2          16      8               8.00
+ymm_3          16     12               8.00
+ymm_4          16     16               8.00
+ymm_4_fp       16     16               8.00
+AMD EPYC 7R13 Processor (family 25, model 1)
+loop        loads   adds   cycles/iteration
+chain           0      0               7.98
+ymm_0          16      0               8.00
+ymm_1          16      4               8.00
+ymm_2          16      8               8.00
+ymm_3          16     12               8.00
+ymm_4          16     16               8.00
+ymm_4_fp       16     16               8.00
+TIME
+AMD EPYC 7R13 Processor (family 25, model 1)

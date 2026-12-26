@@ -1,0 +1,30 @@
+AMD Ryzen 7 7735U with Radeon Graphics          (family 25, model 68)
+CPU 4
+loop        loads   adds   cycles/iteration
+chain           0      0               8.00
+ymm_0          16      0               8.00
+ymm_1          16      4               8.00
+ymm_2          16      8               8.00
+ymm_3          16     12               8.00
+ymm_4          16     16               8.00
+ymm_4_fp       16     17               8.00
+AMD Ryzen 7 7735U with Radeon Graphics          (family 25, model 68)
+CPU 4
+loop        loads   adds   cycles/iteration
+chain           0      0               8.00
+ymm_0          16      0               8.00
+ymm_1          16      4               8.00
+ymm_2          16      8               8.00
+ymm_3          16     12               8.00
+ymm_4          16     16               8.02
+ymm_4_fp       16     17               8.02
+AMD Ryzen 7 7735U with Radeon Graphics          (family 25, model 68)
+CPU 4
+loop        loads   adds   cycles/iteration
+chain           0      0               8.00
+ymm_0          16      0               8.00
+ymm_1          16      4               8.00
+ymm_2          16      8               8.02
+ymm_3          16     12               8.02
+ymm_4          16     16               8.00
+ymm_4_fp       16     17               8.02

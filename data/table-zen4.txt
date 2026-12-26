@@ -1,0 +1,47 @@
+AMD EPYC 9R14 (family 25, model 17)
+loop        loads   adds   cycles/iteration
+chain           0      0               7.98
+ymm_0          16      0               8.40
+ymm_1          16      4               8.50
+ymm_2          16      8               8.45
+ymm_3          16     12               8.43
+ymm_4          16     16               8.54
+ymm_4_fp       16     16               8.45
+zmm_0          16      0              16.00
+zmm_1          16      4              16.52
+zmm_2          16      8              16.02
+zmm_3          16     12              15.98
+zmm_3_fp       16     12              16.02
+ymm_0 is slow: this core cannot do two 256-bit loads a cycle (Zen 1), or is shared.
+AMD EPYC 9R14 (family 25, model 17)
+loop        loads   adds   cycles/iteration
+chain           0      0               7.98
+ymm_0          16      0               8.49
+ymm_1          16      4               8.50
+ymm_2          16      8               8.45
+ymm_3          16     12               8.50
+ymm_4          16     16               8.40
+ymm_4_fp       16     16               8.45
+zmm_0          16      0              16.36
+zmm_1          16      4              16.02
+zmm_2          16      8              15.98
+zmm_3          16     12              16.63
+zmm_3_fp       16     12              16.02
+ymm_0 is slow: this core cannot do two 256-bit loads a cycle (Zen 1), or is shared.
+AMD EPYC 9R14 (family 25, model 17)
+loop        loads   adds   cycles/iteration
+chain           0      0               7.98
+ymm_0          16      0               8.45
+ymm_1          16      4               8.38
+ymm_2          16      8               8.49
+ymm_3          16     12               8.43
+ymm_4          16     16               8.45
+ymm_4_fp       16     16               8.49
+zmm_0          16      0              16.83
+zmm_1          16      4              16.04
+zmm_2          16      8              16.63
+zmm_3          16     12              16.00
+zmm_3_fp       16     12              16.84
+ymm_0 is slow: this core cannot do two 256-bit loads a cycle (Zen 1), or is shared.
+TIME
+AMD EPYC 9R14 (family 25, model 17)

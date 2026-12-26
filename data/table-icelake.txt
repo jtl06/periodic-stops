@@ -1,0 +1,45 @@
+Intel(R) Xeon(R) Gold 6314U CPU @ 2.30GHz (family 6, model 106)
+CPU 16
+loop        loads   adds   cycles/iteration
+chain           0      0               8.00
+ymm_0          16      0               8.01
+ymm_1          16      4               8.01
+ymm_2          16      8               8.01
+ymm_3          16     12               8.01
+ymm_4          16     16               8.01
+ymm_4_fp       16     17               8.01
+zmm_0          16      0              14.17
+zmm_1          16      4              14.17
+zmm_2          16      8              14.17
+zmm_3          16     12              14.17
+zmm_3_fp       16     13              14.17
+Intel(R) Xeon(R) Gold 6314U CPU @ 2.30GHz (family 6, model 106)
+CPU 16
+loop        loads   adds   cycles/iteration
+chain           0      0               8.00
+ymm_0          16      0               8.01
+ymm_1          16      4               8.01
+ymm_2          16      8               8.01
+ymm_3          16     12               8.01
+ymm_4          16     16               8.01
+ymm_4_fp       16     17               8.01
+zmm_0          16      0              14.17
+zmm_1          16      4              14.17
+zmm_2          16      8              14.17
+zmm_3          16     12              14.17
+zmm_3_fp       16     13              14.17
+Intel(R) Xeon(R) Gold 6314U CPU @ 2.30GHz (family 6, model 106)
+CPU 16
+loop        loads   adds   cycles/iteration
+chain           0      0               8.00
+ymm_0          16      0               8.01
+ymm_1          16      4               8.01
+ymm_2          16      8               8.01
+ymm_3          16     12               8.01
+ymm_4          16     16               8.01
+ymm_4_fp       16     17               8.01
+zmm_0          16      0              14.17
+zmm_1          16      4              14.17
+zmm_2          16      8              14.17
+zmm_3          16     12              14.17
+zmm_3_fp       16     13              14.17
