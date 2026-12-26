@@ -72,6 +72,21 @@ No stops were found on Zen 4. Its `ymm` loops all take 8.4 to 8.5, light or heav
 | Alder Lake P-core | Well over the limit: mostly about 60 to 72 cycles running, then 8 to 32 stopped, almost always a multiple of 4. No fixed window found. |
 | Sapphire and Emerald Rapids | Long stops of about 64 or 128 cycles, roughly every 1,100. From the end of one to the start of the next it is about 1,010 to 1,055 cycles on average. Shorter stops, mostly under 24 cycles, come in between. In loops well over the limit the short ones take over: about 65 to 70 cycles running, then about 14 stopped. |
 
+## In real code
+
+Real loops hit the limit too, but not many. On the Alder Lake P-core, 719 hot loops from open-source libraries were run with the counters below, each alone and with its data in the L1 cache. In 21 of them (3 %), at least 10 % of the cycles are empty, in stretches that come every 60 to 96 cycles and last at least 7. No other loop with that many empty cycles comes close to this rhythm. All 21 run at license 1. Some examples:
+
+| Loop | Library | Instructions | Empty cycles |
+|---|---|---|---:|
+| PNG "up" filter | image-png | 256-bit integer | 34 % |
+| zigzag decoding | OpenZL | 256-bit integer | 22 % |
+| `dlartv`, plane rotations | CLAPACK | 128-bit floating point | 20 % |
+| Galois-field multiply and add | oblas | 256-bit integer | 19 % |
+| batch normalization | CMSIS-NN | scalar floating point | 19 % |
+| sum of 64-bit integers | QuestDB | 256-bit integer | 14 % |
+
+So wide vectors are not needed: enough scalar or 128-bit floating-point work in each cycle does it as well. The counters do not prove the cause for every loop, only that it shows the same pattern. Whole programs were not tested. Cache misses and other code thin out the work there, so the effect should be smaller. `data/real-loops-alderlake.csv` has all 719.
+
 ## The limit at each license
 
 One rule fits the loops on Alder Lake, Sapphire Rapids and Emerald Rapids: each instruction has a weight, and the core starts to stop when the sum goes over the limit of its license. Limits per iteration of 8 cycles, where a 256-bit load counts as 1:
@@ -180,4 +195,5 @@ It is not the [throttling during license changes](https://arxiv.org/abs/2106.050
 * Few machines: one or two of each kind.
 * On Sapphire and Emerald Rapids the time between long stops is close to 1,024 cycles, but that number is not proven.
 * Close to the limit, some loops stop and slightly heavier ones do not. The reason is unknown.
+* Real loops were measured on Alder Lake only.
 * The events are for Intel cores of these generations.
