@@ -1,0 +1,1178 @@
+width,instruction,kind,count,loads,adds,float_adds,license,cycles,empty_percent
+256,vpaddb,integer,8,0,0,0,2,8.002,0.02
+256,vpaddb,integer,8,16,8,0,,8.002,0.01
+256,vpaddb,integer,8,20,8,0,,8.001,0.00
+256,vpaddb,integer,8,22,12,0,,9.423,13.66
+256,vpaddb,integer,8,22,12,1,3,9.533,14.39
+512,vpaddb,integer,8,0,0,0,2,8.002,0.00
+512,vpaddb,integer,8,16,0,0,3,8.016,0.06
+512,vpaddb,integer,8,16,4,0,3,9.398,14.08
+512,vpaddb,integer,8,16,7,0,3,10.321,21.38
+256,vpaddw,integer,8,0,0,0,2,8.006,0.08
+256,vpaddw,integer,8,16,8,0,,8.001,0.01
+256,vpaddw,integer,8,20,8,0,,8.010,0.06
+256,vpaddw,integer,8,22,12,0,,9.398,13.68
+256,vpaddw,integer,8,22,12,1,3,9.499,14.29
+512,vpaddw,integer,8,0,0,0,2,8.004,0.00
+512,vpaddw,integer,8,16,0,0,3,8.017,0.05
+512,vpaddw,integer,8,16,4,0,3,9.360,13.84
+512,vpaddw,integer,8,16,7,0,3,10.285,21.22
+256,vpaddd,integer,8,0,0,0,2,8.001,0.00
+256,vpaddd,integer,8,16,8,0,,8.016,0.09
+256,vpaddd,integer,8,20,8,0,,8.002,0.02
+256,vpaddd,integer,8,22,12,0,3,9.401,13.67
+256,vpaddd,integer,8,22,12,1,3,9.490,14.28
+512,vpaddd,integer,8,0,0,0,2,8.003,0.00
+512,vpaddd,integer,8,16,0,0,3,8.034,0.18
+512,vpaddd,integer,8,16,4,0,3,9.364,13.87
+512,vpaddd,integer,8,16,7,0,3,10.316,21.36
+256,vpaddq,integer,8,0,0,0,2,8.001,0.00
+256,vpaddq,integer,8,16,8,0,,8.010,0.08
+256,vpaddq,integer,8,20,8,0,,8.029,0.32
+256,vpaddq,integer,8,22,12,0,3,9.400,13.69
+256,vpaddq,integer,8,22,12,1,3,9.506,14.35
+512,vpaddq,integer,8,0,0,0,2,8.003,0.00
+512,vpaddq,integer,8,16,0,0,3,8.013,0.02
+512,vpaddq,integer,8,16,4,0,3,9.396,14.08
+512,vpaddq,integer,8,16,7,0,3,10.291,21.27
+256,vpsubq,integer,8,0,0,0,2,8.005,0.05
+256,vpsubq,integer,8,16,8,0,,8.008,0.09
+256,vpsubq,integer,8,20,8,0,,8.005,0.04
+256,vpsubq,integer,8,22,12,0,3,9.402,13.68
+256,vpsubq,integer,8,22,12,1,3,9.486,14.20
+512,vpsubq,integer,8,0,0,0,2,8.000,0.00
+512,vpsubq,integer,8,16,0,0,3,8.013,0.02
+512,vpsubq,integer,8,16,4,0,3,9.361,13.86
+512,vpsubq,integer,8,16,7,0,3,10.291,21.26
+256,vpaddusb,integer,8,0,0,0,2,8.001,0.00
+256,vpaddusb,integer,8,16,8,0,,8.002,0.05
+256,vpaddusb,integer,8,20,8,0,,8.002,0.01
+256,vpaddusb,integer,8,22,12,0,3,9.383,13.46
+256,vpaddusb,integer,8,22,12,1,3,9.470,14.04
+512,vpaddusb,integer,8,0,0,0,2,8.000,0.00
+512,vpaddusb,integer,8,16,0,0,3,8.010,0.07
+512,vpaddusb,integer,8,16,4,0,3,9.377,13.82
+512,vpaddusb,integer,8,16,7,0,3,10.247,21.09
+256,vpaddsw,integer,8,0,0,0,2,8.001,0.02
+256,vpaddsw,integer,8,16,8,0,,8.020,0.15
+256,vpaddsw,integer,8,20,8,0,,8.021,0.29
+256,vpaddsw,integer,8,22,12,0,3,9.387,13.50
+256,vpaddsw,integer,8,22,12,1,3,9.466,14.08
+512,vpaddsw,integer,8,0,0,0,2,8.000,0.00
+512,vpaddsw,integer,8,16,0,0,3,8.009,0.06
+512,vpaddsw,integer,8,16,4,0,3,9.380,13.83
+512,vpaddsw,integer,8,16,7,0,3,10.249,21.11
+256,vpmaxub,integer,8,0,0,0,2,8.001,0.00
+256,vpmaxub,integer,8,16,8,0,,8.322,3.72
+256,vpmaxub,integer,8,20,8,0,,8.008,0.10
+256,vpmaxub,integer,8,22,12,0,3,9.392,13.54
+256,vpmaxub,integer,8,22,12,1,3,9.463,14.04
+512,vpmaxub,integer,8,0,0,0,2,8.001,0.00
+512,vpmaxub,integer,8,16,0,0,3,8.009,0.07
+512,vpmaxub,integer,8,16,4,0,3,9.382,13.84
+512,vpmaxub,integer,8,16,7,0,3,10.253,21.13
+256,vpminsd,integer,8,0,0,0,2,8.002,0.00
+256,vpminsd,integer,8,16,8,0,,8.248,2.88
+256,vpminsd,integer,8,20,8,0,,8.011,0.12
+256,vpminsd,integer,8,22,12,0,3,9.386,13.48
+256,vpminsd,integer,8,22,12,1,3,9.471,14.06
+512,vpminsd,integer,8,0,0,0,2,8.000,0.00
+512,vpminsd,integer,8,16,0,0,3,8.009,0.07
+512,vpminsd,integer,8,16,4,0,3,9.381,13.84
+512,vpminsd,integer,8,16,7,0,3,10.254,21.14
+256,vpmaxsq,integer,8,0,0,0,2,8.000,0.00
+256,vpmaxsq,integer,8,16,8,0,,8.108,1.29
+256,vpmaxsq,integer,8,20,8,0,,8.023,0.28
+256,vpmaxsq,integer,8,22,12,0,3,9.365,13.21
+256,vpmaxsq,integer,8,22,12,1,3,9.394,13.46
+512,vpmaxsq,integer,8,0,0,0,2,8.000,0.00
+512,vpmaxsq,integer,8,16,0,0,3,8.009,0.06
+512,vpmaxsq,integer,8,16,4,0,3,9.372,13.67
+512,vpmaxsq,integer,8,16,7,0,3,10.442,22.59
+256,vpavgb,integer,8,0,0,0,2,8.003,0.04
+256,vpavgb,integer,8,16,8,0,,8.270,3.12
+256,vpavgb,integer,8,20,8,0,,8.286,3.25
+256,vpavgb,integer,8,22,12,0,3,9.379,13.47
+256,vpavgb,integer,8,22,12,1,3,9.473,14.06
+512,vpavgb,integer,8,0,0,0,2,8.000,0.00
+512,vpavgb,integer,8,16,0,0,3,8.009,0.07
+512,vpavgb,integer,8,16,4,0,3,9.379,13.84
+512,vpavgb,integer,8,16,7,0,3,10.249,21.09
+256,vpabsd,integer,8,0,0,0,2,8.000,0.00
+256,vpabsd,integer,8,16,8,0,,8.522,5.86
+256,vpabsd,integer,8,20,8,0,,8.743,8.00
+256,vpabsd,integer,8,22,12,0,3,9.379,13.50
+256,vpabsd,integer,8,22,12,1,3,9.468,14.10
+512,vpabsd,integer,8,0,0,0,2,8.000,0.00
+512,vpabsd,integer,8,16,0,0,3,8.009,0.06
+512,vpabsd,integer,8,16,4,0,3,9.378,13.83
+512,vpabsd,integer,8,16,7,0,3,10.242,21.06
+256,vpandd,logic,8,0,0,0,2,8.005,0.05
+256,vpandd,logic,8,16,8,0,,8.430,4.89
+256,vpandd,logic,8,20,8,0,,8.507,5.59
+256,vpandd,logic,8,22,12,0,3,9.400,13.67
+256,vpandd,logic,8,22,12,1,3,9.487,14.25
+512,vpandd,logic,8,0,0,0,2,8.000,0.00
+512,vpandd,logic,8,16,0,0,3,8.013,0.02
+512,vpandd,logic,8,16,4,0,3,9.361,13.83
+512,vpandd,logic,8,16,7,0,3,10.282,21.20
+256,vpord,logic,8,0,0,0,2,8.001,0.00
+256,vpord,logic,8,16,8,0,,8.535,6.00
+256,vpord,logic,8,20,8,0,,8.190,2.18
+256,vpord,logic,8,22,12,0,3,9.400,13.66
+256,vpord,logic,8,22,12,1,3,9.477,14.22
+512,vpord,logic,8,0,0,0,2,8.001,0.00
+512,vpord,logic,8,16,0,0,3,8.012,0.02
+512,vpord,logic,8,16,4,0,3,9.360,13.83
+512,vpord,logic,8,16,7,0,3,10.287,21.24
+256,vpxord,logic,8,0,0,0,2,8.003,0.05
+256,vpxord,logic,8,16,8,0,,8.643,7.15
+256,vpxord,logic,8,20,8,0,,8.560,6.12
+256,vpxord,logic,8,22,12,0,3,9.396,13.65
+256,vpxord,logic,8,22,12,1,3,9.447,13.85
+512,vpxord,logic,8,0,0,0,2,8.001,0.00
+512,vpxord,logic,8,16,0,0,3,8.012,0.02
+512,vpxord,logic,8,16,4,0,3,9.360,13.84
+512,vpxord,logic,8,16,7,0,3,10.288,21.25
+256,vpandnq,logic,8,0,0,0,2,8.000,0.00
+256,vpandnq,logic,8,16,8,0,,8.326,3.77
+256,vpandnq,logic,8,20,8,0,,8.219,2.49
+256,vpandnq,logic,8,22,12,0,3,9.402,13.71
+256,vpandnq,logic,8,22,12,1,3,9.475,14.21
+512,vpandnq,logic,8,0,0,0,2,8.001,0.00
+512,vpandnq,logic,8,16,0,0,3,8.013,0.01
+512,vpandnq,logic,8,16,4,0,3,9.356,13.85
+512,vpandnq,logic,8,16,7,0,3,10.286,21.22
+256,vandps,logic,8,0,0,0,2,8.000,0.00
+256,vandps,logic,8,16,8,0,,8.162,1.91
+256,vandps,logic,8,20,8,0,,8.438,4.87
+256,vandps,logic,8,22,12,0,3,9.405,13.71
+256,vandps,logic,8,22,12,1,3,9.491,14.28
+512,vandps,logic,8,0,0,0,2,8.000,0.00
+512,vandps,logic,8,16,0,0,3,8.012,0.02
+512,vandps,logic,8,16,4,0,3,9.360,13.84
+512,vandps,logic,8,16,7,0,3,10.291,21.27
+256,vpternlogd,logic,8,0,0,0,,8.023,0.29
+256,vpternlogd,logic,8,16,8,0,,8.240,2.82
+256,vpternlogd,logic,8,20,8,0,,8.008,0.08
+256,vpternlogd,logic,8,22,12,0,3,9.544,14.72
+256,vpternlogd,logic,8,22,12,1,3,9.508,14.27
+512,vpternlogd,logic,8,0,0,0,2,8.001,0.00
+512,vpternlogd,logic,8,16,0,0,3,8.011,0.00
+512,vpternlogd,logic,8,16,4,0,3,9.380,13.75
+512,vpternlogd,logic,8,16,7,0,3,10.389,22.13
+256,vpsllw imm,shift,8,0,0,0,2,8.002,0.02
+256,vpsllw imm,shift,8,16,8,0,,8.325,3.74
+256,vpsllw imm,shift,8,20,8,0,,8.278,3.16
+256,vpsllw imm,shift,8,22,12,0,3,9.380,13.47
+256,vpsllw imm,shift,8,22,12,1,3,9.460,14.04
+512,vpsllw imm,shift,8,0,0,0,2,8.001,0.00
+512,vpsllw imm,shift,8,16,0,0,3,8.009,0.06
+512,vpsllw imm,shift,8,16,4,0,3,9.379,13.83
+512,vpsllw imm,shift,8,16,7,0,3,10.241,21.07
+256,vpsrld imm,shift,8,0,0,0,2,8.001,0.00
+256,vpsrld imm,shift,8,16,8,0,,8.498,5.61
+256,vpsrld imm,shift,8,20,8,0,,8.013,0.13
+256,vpsrld imm,shift,8,22,12,0,3,9.387,13.50
+256,vpsrld imm,shift,8,22,12,1,3,9.467,14.07
+512,vpsrld imm,shift,8,0,0,0,2,8.000,0.00
+512,vpsrld imm,shift,8,16,0,0,3,8.009,0.06
+512,vpsrld imm,shift,8,16,4,0,3,9.377,13.82
+512,vpsrld imm,shift,8,16,7,0,3,10.243,21.08
+256,vpsraq imm,shift,8,0,0,0,,8.071,0.87
+256,vpsraq imm,shift,8,16,8,0,,8.348,4.01
+256,vpsraq imm,shift,8,20,8,0,,8.422,4.70
+256,vpsraq imm,shift,8,22,12,0,3,9.386,13.49
+256,vpsraq imm,shift,8,22,12,1,3,9.472,14.09
+512,vpsraq imm,shift,8,0,0,0,2,8.001,0.00
+512,vpsraq imm,shift,8,16,0,0,3,8.009,0.06
+512,vpsraq imm,shift,8,16,4,0,3,9.379,13.82
+512,vpsraq imm,shift,8,16,7,0,3,10.244,21.10
+256,vprold imm,shift,8,0,0,0,2,8.001,0.00
+256,vprold imm,shift,8,16,8,0,,8.268,3.12
+256,vprold imm,shift,8,20,8,0,,8.358,4.02
+256,vprold imm,shift,8,22,12,0,3,9.386,13.51
+256,vprold imm,shift,8,22,12,1,3,9.475,14.11
+512,vprold imm,shift,8,0,0,0,2,8.000,0.00
+512,vprold imm,shift,8,16,0,0,3,8.009,0.06
+512,vprold imm,shift,8,16,4,0,3,9.377,13.82
+512,vprold imm,shift,8,16,7,0,3,10.256,21.19
+256,vpsllvw,shift,8,0,0,0,2,8.002,0.00
+256,vpsllvw,shift,8,16,8,0,,8.014,0.14
+256,vpsllvw,shift,8,20,8,0,,8.126,1.50
+256,vpsllvw,shift,8,22,12,0,3,9.374,13.44
+256,vpsllvw,shift,8,22,12,1,3,9.428,13.78
+512,vpsllvw,shift,8,0,0,0,2,8.000,0.00
+512,vpsllvw,shift,8,16,0,0,3,8.009,0.06
+512,vpsllvw,shift,8,16,4,0,3,9.378,13.80
+512,vpsllvw,shift,8,16,7,0,3,10.242,21.15
+256,vpsllvd,shift,8,0,0,0,2,8.000,0.00
+256,vpsllvd,shift,8,16,8,0,,8.146,1.72
+256,vpsllvd,shift,8,20,8,0,,8.420,4.67
+256,vpsllvd,shift,8,22,12,0,3,9.375,13.44
+256,vpsllvd,shift,8,22,12,1,3,9.478,14.11
+512,vpsllvd,shift,8,0,0,0,2,8.000,0.00
+512,vpsllvd,shift,8,16,0,0,3,8.009,0.07
+512,vpsllvd,shift,8,16,4,0,3,9.378,13.82
+512,vpsllvd,shift,8,16,7,0,3,10.252,21.14
+256,vpsrlvq,shift,8,0,0,0,2,8.006,0.04
+256,vpsrlvq,shift,8,16,8,0,,8.275,3.26
+256,vpsrlvq,shift,8,20,8,0,,8.887,9.39
+256,vpsrlvq,shift,8,22,12,0,3,9.385,13.48
+256,vpsrlvq,shift,8,22,12,1,3,9.463,14.04
+512,vpsrlvq,shift,8,0,0,0,2,8.000,0.00
+512,vpsrlvq,shift,8,16,0,0,3,8.009,0.06
+512,vpsrlvq,shift,8,16,4,0,3,9.378,13.82
+512,vpsrlvq,shift,8,16,7,0,3,10.248,21.12
+256,vprolvd,shift,8,0,0,0,,8.054,0.68
+256,vprolvd,shift,8,16,8,0,,8.191,2.26
+256,vprolvd,shift,8,20,8,0,,8.953,10.00
+256,vprolvd,shift,8,22,12,0,3,9.386,13.50
+256,vprolvd,shift,8,22,12,1,3,9.449,13.93
+512,vprolvd,shift,8,0,0,0,2,8.000,0.00
+512,vprolvd,shift,8,16,0,0,3,8.009,0.07
+512,vprolvd,shift,8,16,4,0,3,9.377,13.80
+512,vprolvd,shift,8,16,7,0,3,10.248,21.23
+256,vpshldvd,shift,8,0,0,0,2,8.001,0.02
+256,vpshldvd,shift,8,16,8,0,,8.301,3.48
+256,vpshldvd,shift,8,20,8,0,,8.298,3.37
+256,vpshldvd,shift,8,22,12,0,3,9.397,13.48
+256,vpshldvd,shift,8,22,12,1,3,9.496,14.28
+512,vpshldvd,shift,8,0,0,0,2,8.000,0.00
+512,vpshldvd,shift,8,16,0,0,3,8.009,0.00
+512,vpshldvd,shift,8,16,4,0,3,9.380,13.96
+512,vpshldvd,shift,8,16,7,0,3,10.252,21.15
+256,vpshldd,shift,8,0,0,0,2,8.001,0.00
+256,vpshldd,shift,8,16,8,0,,8.445,5.04
+256,vpshldd,shift,8,20,8,0,,8.012,0.13
+256,vpshldd,shift,8,22,12,0,3,9.388,13.57
+256,vpshldd,shift,8,22,12,1,3,9.477,14.10
+512,vpshldd,shift,8,0,0,0,2,8.000,0.00
+512,vpshldd,shift,8,16,0,0,3,8.009,0.07
+512,vpshldd,shift,8,16,4,0,3,9.378,13.82
+512,vpshldd,shift,8,16,7,0,3,10.249,21.11
+256,vpmullw,integer multiply,8,0,0,0,2,8.002,0.00
+256,vpmullw,integer multiply,8,16,8,0,,8.013,0.11
+256,vpmullw,integer multiply,8,20,8,0,3,8.001,0.00
+256,vpmullw,integer multiply,8,22,12,0,3,8.095,0.01
+256,vpmullw,integer multiply,8,22,12,1,3,8.503,4.81
+512,vpmullw,integer multiply,8,0,0,0,4,8.004,0.00
+512,vpmullw,integer multiply,8,16,0,0,4,8.012,0.01
+512,vpmullw,integer multiply,8,16,4,0,4,8.020,0.00
+512,vpmullw,integer multiply,8,16,7,0,4,8.027,0.05
+256,vpmulhuw,integer multiply,8,0,0,0,2,8.001,0.00
+256,vpmulhuw,integer multiply,8,16,8,0,3,8.004,0.03
+256,vpmulhuw,integer multiply,8,20,8,0,3,8.003,0.03
+256,vpmulhuw,integer multiply,8,22,12,0,3,8.093,0.00
+256,vpmulhuw,integer multiply,8,22,12,1,3,8.519,4.87
+512,vpmulhuw,integer multiply,8,0,0,0,4,8.001,0.00
+512,vpmulhuw,integer multiply,8,16,0,0,4,8.012,0.02
+512,vpmulhuw,integer multiply,8,16,4,0,4,8.020,0.00
+512,vpmulhuw,integer multiply,8,16,7,0,4,8.027,0.05
+256,vpmuludq,integer multiply,8,0,0,0,2,8.000,0.00
+256,vpmuludq,integer multiply,8,16,8,0,3,8.006,0.01
+256,vpmuludq,integer multiply,8,20,8,0,3,8.426,4.97
+256,vpmuludq,integer multiply,8,22,12,0,3,9.762,16.84
+256,vpmuludq,integer multiply,8,22,12,1,3,9.880,17.80
+512,vpmuludq,integer multiply,8,0,0,0,4,8.001,0.00
+512,vpmuludq,integer multiply,8,16,0,0,4,8.012,0.02
+512,vpmuludq,integer multiply,8,16,4,0,4,8.021,0.00
+512,vpmuludq,integer multiply,8,16,7,0,4,8.028,0.05
+256,vpmaddwd,integer multiply,8,0,0,0,2,8.000,0.00
+256,vpmaddwd,integer multiply,8,16,8,0,,8.007,0.08
+256,vpmaddwd,integer multiply,8,20,8,0,3,8.003,0.02
+256,vpmaddwd,integer multiply,8,22,12,0,3,8.095,0.02
+256,vpmaddwd,integer multiply,8,22,12,1,3,8.517,4.82
+512,vpmaddwd,integer multiply,8,0,0,0,4,8.004,0.00
+512,vpmaddwd,integer multiply,8,16,0,0,4,8.012,0.02
+512,vpmaddwd,integer multiply,8,16,4,0,4,8.020,0.00
+512,vpmaddwd,integer multiply,8,16,7,0,4,8.027,0.05
+256,vpmaddubsw,integer multiply,8,0,0,0,2,8.001,0.00
+256,vpmaddubsw,integer multiply,8,16,8,0,3,8.004,0.03
+256,vpmaddubsw,integer multiply,8,20,8,0,3,8.002,0.02
+256,vpmaddubsw,integer multiply,8,22,12,0,3,8.095,0.01
+256,vpmaddubsw,integer multiply,8,22,12,1,3,8.512,4.85
+512,vpmaddubsw,integer multiply,8,0,0,0,4,8.001,0.00
+512,vpmaddubsw,integer multiply,8,16,0,0,4,8.012,0.01
+512,vpmaddubsw,integer multiply,8,16,4,0,4,8.020,0.00
+512,vpmaddubsw,integer multiply,8,16,7,0,4,8.027,0.05
+256,vpmulld,integer multiply,4,0,0,0,2,8.002,0.00
+256,vpmulld,integer multiply,4,16,8,0,3,8.001,0.01
+256,vpmulld,integer multiply,4,20,8,0,3,8.501,5.79
+256,vpmulld,integer multiply,4,22,12,0,3,9.769,16.86
+256,vpmulld,integer multiply,4,22,12,1,3,9.882,17.87
+512,vpmulld,integer multiply,4,0,0,0,4,8.001,0.00
+512,vpmulld,integer multiply,4,16,0,0,4,8.010,0.00
+512,vpmulld,integer multiply,4,16,4,0,4,8.018,0.00
+512,vpmulld,integer multiply,4,16,7,0,4,8.025,0.01
+256,vpmullq,integer multiply,2,0,0,0,2,15.006,26.79
+256,vpmullq,integer multiply,2,16,8,0,3,8.000,0.00
+256,vpmullq,integer multiply,2,20,8,0,3,8.030,0.40
+256,vpmullq,integer multiply,2,22,12,0,3,9.566,13.81
+256,vpmullq,integer multiply,2,22,12,1,3,9.650,14.74
+512,vpmullq,integer multiply,2,0,0,0,4,16.292,30.84
+512,vpmullq,integer multiply,2,16,0,0,4,8.006,0.00
+512,vpmullq,integer multiply,2,16,4,0,4,8.013,0.00
+512,vpmullq,integer multiply,2,16,7,0,4,8.019,0.00
+256,vpmadd52luq,integer multiply-add,8,0,0,0,2,8.001,0.00
+256,vpmadd52luq,integer multiply-add,8,16,8,0,3,8.001,0.00
+256,vpmadd52luq,integer multiply-add,8,20,8,0,3,8.405,4.74
+256,vpmadd52luq,integer multiply-add,8,22,12,0,3,9.798,17.15
+256,vpmadd52luq,integer multiply-add,8,22,12,1,3,9.918,18.13
+512,vpmadd52luq,integer multiply-add,8,0,0,0,4,8.001,0.00
+512,vpmadd52luq,integer multiply-add,8,16,0,0,4,8.012,0.00
+512,vpmadd52luq,integer multiply-add,8,16,4,0,4,8.020,0.01
+512,vpmadd52luq,integer multiply-add,8,16,7,0,4,8.026,0.00
+256,vpdpbusd,integer multiply-add,8,0,0,0,2,8.001,0.00
+256,vpdpbusd,integer multiply-add,8,16,8,0,3,8.005,0.04
+256,vpdpbusd,integer multiply-add,8,20,8,0,3,8.003,0.02
+256,vpdpbusd,integer multiply-add,8,22,12,0,3,8.092,0.01
+256,vpdpbusd,integer multiply-add,8,22,12,1,3,8.476,4.55
+512,vpdpbusd,integer multiply-add,8,0,0,0,4,8.000,0.00
+512,vpdpbusd,integer multiply-add,8,16,0,0,4,8.012,0.00
+512,vpdpbusd,integer multiply-add,8,16,4,0,4,8.020,0.01
+512,vpdpbusd,integer multiply-add,8,16,7,0,4,8.026,0.00
+256,vpdpwssd,integer multiply-add,8,0,0,0,2,8.001,0.00
+256,vpdpwssd,integer multiply-add,8,16,8,0,,8.011,0.09
+256,vpdpwssd,integer multiply-add,8,20,8,0,3,8.002,0.02
+256,vpdpwssd,integer multiply-add,8,22,12,0,3,8.094,0.02
+256,vpdpwssd,integer multiply-add,8,22,12,1,3,8.470,4.64
+512,vpdpwssd,integer multiply-add,8,0,0,0,4,8.000,0.00
+512,vpdpwssd,integer multiply-add,8,16,0,0,4,8.011,0.00
+512,vpdpwssd,integer multiply-add,8,16,4,0,4,8.020,0.01
+512,vpdpwssd,integer multiply-add,8,16,7,0,4,8.026,0.00
+256,vaddps,"FP add, multiply",8,0,0,0,2,8.001,0.00
+256,vaddps,"FP add, multiply",8,16,8,0,3,7.993,0.00
+256,vaddps,"FP add, multiply",8,20,8,0,3,8.001,0.00
+256,vaddps,"FP add, multiply",8,22,12,0,3,9.236,12.10
+256,vaddps,"FP add, multiply",8,22,12,1,3,9.427,13.54
+512,vaddps,"FP add, multiply",8,0,0,0,4,8.001,0.00
+512,vaddps,"FP add, multiply",8,16,0,0,4,8.013,0.02
+512,vaddps,"FP add, multiply",8,16,4,0,4,8.020,0.00
+512,vaddps,"FP add, multiply",8,16,7,0,4,8.026,0.04
+256,vaddpd,"FP add, multiply",8,0,0,0,2,8.001,0.00
+256,vaddpd,"FP add, multiply",8,16,8,0,3,7.995,0.00
+256,vaddpd,"FP add, multiply",8,20,8,0,3,8.001,0.02
+256,vaddpd,"FP add, multiply",8,22,12,0,3,9.231,12.08
+256,vaddpd,"FP add, multiply",8,22,12,1,3,9.401,13.50
+512,vaddpd,"FP add, multiply",8,0,0,0,4,8.003,0.00
+512,vaddpd,"FP add, multiply",8,16,0,0,4,8.013,0.02
+512,vaddpd,"FP add, multiply",8,16,4,0,4,8.019,0.00
+512,vaddpd,"FP add, multiply",8,16,7,0,4,8.025,0.04
+256,vsubps,"FP add, multiply",8,0,0,0,2,8.000,0.00
+256,vsubps,"FP add, multiply",8,16,8,0,3,8.000,0.00
+256,vsubps,"FP add, multiply",8,20,8,0,3,8.002,0.02
+256,vsubps,"FP add, multiply",8,22,12,0,3,9.238,12.11
+256,vsubps,"FP add, multiply",8,22,12,1,3,9.417,13.54
+512,vsubps,"FP add, multiply",8,0,0,0,4,8.001,0.00
+512,vsubps,"FP add, multiply",8,16,0,0,4,8.013,0.02
+512,vsubps,"FP add, multiply",8,16,4,0,4,8.019,0.00
+512,vsubps,"FP add, multiply",8,16,7,0,4,8.025,0.04
+256,vmulps,"FP add, multiply",8,0,0,0,2,7.999,0.00
+256,vmulps,"FP add, multiply",8,16,8,0,3,8.000,0.00
+256,vmulps,"FP add, multiply",8,20,8,0,3,8.531,6.13
+256,vmulps,"FP add, multiply",8,22,12,0,3,9.765,16.90
+256,vmulps,"FP add, multiply",8,22,12,1,3,9.880,17.76
+512,vmulps,"FP add, multiply",8,0,0,0,4,8.003,0.00
+512,vmulps,"FP add, multiply",8,16,0,0,4,8.013,0.02
+512,vmulps,"FP add, multiply",8,16,4,0,4,8.020,0.01
+512,vmulps,"FP add, multiply",8,16,7,0,4,8.027,0.05
+256,vmulpd,"FP add, multiply",8,0,0,0,2,8.000,0.00
+256,vmulpd,"FP add, multiply",8,16,8,0,3,8.000,0.00
+256,vmulpd,"FP add, multiply",8,20,8,0,3,8.503,5.82
+256,vmulpd,"FP add, multiply",8,22,12,0,3,9.755,16.83
+256,vmulpd,"FP add, multiply",8,22,12,1,3,9.878,17.77
+512,vmulpd,"FP add, multiply",8,0,0,0,4,8.000,0.00
+512,vmulpd,"FP add, multiply",8,16,0,0,4,8.012,0.02
+512,vmulpd,"FP add, multiply",8,16,4,0,4,8.020,0.00
+512,vmulpd,"FP add, multiply",8,16,7,0,4,8.028,0.06
+256,vmaxps,"FP add, multiply",8,0,0,0,2,8.001,0.00
+256,vmaxps,"FP add, multiply",8,16,8,0,3,8.001,0.01
+256,vmaxps,"FP add, multiply",8,20,8,0,3,8.518,6.01
+256,vmaxps,"FP add, multiply",8,22,12,0,3,9.761,16.89
+256,vmaxps,"FP add, multiply",8,22,12,1,3,9.879,17.78
+512,vmaxps,"FP add, multiply",8,0,0,0,4,8.001,0.00
+512,vmaxps,"FP add, multiply",8,16,0,0,4,8.013,0.02
+512,vmaxps,"FP add, multiply",8,16,4,0,4,8.020,0.01
+512,vmaxps,"FP add, multiply",8,16,7,0,4,8.026,0.04
+256,vminpd,"FP add, multiply",8,0,0,0,2,8.000,0.00
+256,vminpd,"FP add, multiply",8,16,8,0,3,8.000,0.00
+256,vminpd,"FP add, multiply",8,20,8,0,3,8.501,5.81
+256,vminpd,"FP add, multiply",8,22,12,0,3,9.762,16.89
+256,vminpd,"FP add, multiply",8,22,12,1,3,9.879,17.80
+512,vminpd,"FP add, multiply",8,0,0,0,4,8.000,0.00
+512,vminpd,"FP add, multiply",8,16,0,0,4,8.013,0.02
+512,vminpd,"FP add, multiply",8,16,4,0,4,8.020,0.00
+512,vminpd,"FP add, multiply",8,16,7,0,4,8.027,0.05
+256,vscalefps,"FP add, multiply",8,0,0,0,2,8.001,0.00
+256,vscalefps,"FP add, multiply",8,16,8,0,3,8.000,0.00
+256,vscalefps,"FP add, multiply",8,20,8,0,3,8.504,5.83
+256,vscalefps,"FP add, multiply",8,22,12,0,3,9.744,16.65
+256,vscalefps,"FP add, multiply",8,22,12,1,3,9.874,17.79
+512,vscalefps,"FP add, multiply",8,0,0,0,4,8.001,0.00
+512,vscalefps,"FP add, multiply",8,16,0,0,4,8.012,0.02
+512,vscalefps,"FP add, multiply",8,16,4,0,4,8.021,0.01
+512,vscalefps,"FP add, multiply",8,16,7,0,4,8.028,0.06
+256,vaddph,"FP add, multiply",8,0,0,0,2,8.001,0.00
+256,vaddph,"FP add, multiply",8,16,8,0,,8.019,0.17
+256,vaddph,"FP add, multiply",8,20,8,0,3,8.002,0.00
+256,vaddph,"FP add, multiply",8,22,12,0,3,8.091,0.01
+256,vaddph,"FP add, multiply",8,22,12,1,3,8.515,4.89
+512,vaddph,"FP add, multiply",8,0,0,0,4,8.002,0.00
+512,vaddph,"FP add, multiply",8,16,0,0,4,8.012,0.02
+512,vaddph,"FP add, multiply",8,16,4,0,4,8.021,0.00
+512,vaddph,"FP add, multiply",8,16,7,0,4,8.027,0.05
+256,vmulph,"FP add, multiply",8,0,0,0,2,8.001,0.00
+256,vmulph,"FP add, multiply",8,16,8,0,3,8.005,0.06
+256,vmulph,"FP add, multiply",8,20,8,0,3,8.000,0.02
+256,vmulph,"FP add, multiply",8,22,12,0,3,8.091,0.00
+256,vmulph,"FP add, multiply",8,22,12,1,3,8.509,4.88
+512,vmulph,"FP add, multiply",8,0,0,0,4,8.001,0.00
+512,vmulph,"FP add, multiply",8,16,0,0,4,8.013,0.02
+512,vmulph,"FP add, multiply",8,16,4,0,4,8.020,0.00
+512,vmulph,"FP add, multiply",8,16,7,0,4,8.027,0.04
+256,vfmadd231ps,FP multiply-add,8,0,0,0,2,8.001,0.00
+256,vfmadd231ps,FP multiply-add,8,16,8,0,3,8.000,0.00
+256,vfmadd231ps,FP multiply-add,8,20,8,0,3,8.440,5.12
+256,vfmadd231ps,FP multiply-add,8,22,12,0,3,9.815,17.28
+256,vfmadd231ps,FP multiply-add,8,22,12,1,3,9.934,18.15
+512,vfmadd231ps,FP multiply-add,8,0,0,0,4,8.002,0.00
+512,vfmadd231ps,FP multiply-add,8,16,0,0,4,7.991,0.00
+512,vfmadd231ps,FP multiply-add,8,16,4,0,4,8.020,0.01
+512,vfmadd231ps,FP multiply-add,8,16,7,0,4,8.026,0.00
+256,vfmadd231pd,FP multiply-add,8,0,0,0,2,8.000,0.00
+256,vfmadd231pd,FP multiply-add,8,16,8,0,3,8.001,0.00
+256,vfmadd231pd,FP multiply-add,8,20,8,0,3,8.413,4.84
+256,vfmadd231pd,FP multiply-add,8,22,12,0,3,9.812,17.20
+256,vfmadd231pd,FP multiply-add,8,22,12,1,3,9.921,18.14
+512,vfmadd231pd,FP multiply-add,8,0,0,0,4,8.001,0.00
+512,vfmadd231pd,FP multiply-add,8,16,0,0,4,8.012,0.01
+512,vfmadd231pd,FP multiply-add,8,16,4,0,4,8.020,0.01
+512,vfmadd231pd,FP multiply-add,8,16,7,0,4,8.027,0.00
+256,vfnmadd213ps,FP multiply-add,8,0,0,0,2,8.001,0.00
+256,vfnmadd213ps,FP multiply-add,8,16,8,0,3,8.000,0.01
+256,vfnmadd213ps,FP multiply-add,8,20,8,0,3,8.501,5.79
+256,vfnmadd213ps,FP multiply-add,8,22,12,0,3,9.811,17.23
+256,vfnmadd213ps,FP multiply-add,8,22,12,1,3,9.920,18.14
+512,vfnmadd213ps,FP multiply-add,8,0,0,0,4,8.000,0.00
+512,vfnmadd213ps,FP multiply-add,8,16,0,0,4,8.012,0.00
+512,vfnmadd213ps,FP multiply-add,8,16,4,0,4,8.020,0.01
+512,vfnmadd213ps,FP multiply-add,8,16,7,0,4,8.006,0.00
+256,vfmaddsub231ps,FP multiply-add,8,0,0,0,2,8.001,0.00
+256,vfmaddsub231ps,FP multiply-add,8,16,8,0,3,8.000,0.00
+256,vfmaddsub231ps,FP multiply-add,8,20,8,0,3,8.444,5.16
+256,vfmaddsub231ps,FP multiply-add,8,22,12,0,3,9.810,17.24
+256,vfmaddsub231ps,FP multiply-add,8,22,12,1,3,9.911,18.10
+512,vfmaddsub231ps,FP multiply-add,8,0,0,0,4,8.001,0.00
+512,vfmaddsub231ps,FP multiply-add,8,16,0,0,4,8.012,0.00
+512,vfmaddsub231ps,FP multiply-add,8,16,4,0,4,8.019,0.01
+512,vfmaddsub231ps,FP multiply-add,8,16,7,0,4,8.026,0.00
+256,vfmadd231ph,FP multiply-add,8,0,0,0,2,8.001,0.00
+256,vfmadd231ph,FP multiply-add,8,16,8,0,,8.018,0.16
+256,vfmadd231ph,FP multiply-add,8,20,8,0,3,8.002,0.00
+256,vfmadd231ph,FP multiply-add,8,22,12,0,3,8.100,0.01
+256,vfmadd231ph,FP multiply-add,8,22,12,1,3,8.367,3.20
+512,vfmadd231ph,FP multiply-add,8,0,0,0,4,8.000,0.00
+512,vfmadd231ph,FP multiply-add,8,16,0,0,4,8.010,0.00
+512,vfmadd231ph,FP multiply-add,8,16,4,0,4,8.019,0.00
+512,vfmadd231ph,FP multiply-add,8,16,7,0,4,8.026,0.00
+256,vdpbf16ps,FP multiply-add,4,0,0,0,2,8.058,0.04
+256,vdpbf16ps,FP multiply-add,4,16,8,0,3,9.204,12.65
+256,vdpbf16ps,FP multiply-add,4,20,8,0,3,9.830,17.45
+256,vdpbf16ps,FP multiply-add,4,22,12,0,3,10.933,13.53
+256,vdpbf16ps,FP multiply-add,4,22,12,1,3,11.330,13.66
+512,vdpbf16ps,FP multiply-add,4,0,0,0,4,8.667,0.05
+512,vdpbf16ps,FP multiply-add,4,16,0,0,4,8.027,0.00
+512,vdpbf16ps,FP multiply-add,4,16,4,0,4,10.003,0.02
+512,vdpbf16ps,FP multiply-add,4,16,7,0,4,11.503,0.02
+256,vcvtdq2ps,convert,8,0,0,0,2,8.001,0.00
+256,vcvtdq2ps,convert,8,16,8,0,3,8.001,0.00
+256,vcvtdq2ps,convert,8,20,8,0,3,8.504,5.84
+256,vcvtdq2ps,convert,8,22,12,0,3,9.755,16.79
+256,vcvtdq2ps,convert,8,22,12,1,3,9.865,17.79
+512,vcvtdq2ps,convert,8,0,0,0,4,8.001,0.00
+512,vcvtdq2ps,convert,8,16,0,0,4,8.012,0.02
+512,vcvtdq2ps,convert,8,16,4,0,4,8.020,0.00
+512,vcvtdq2ps,convert,8,16,7,0,4,8.027,0.05
+256,vcvttps2dq,convert,8,0,0,0,2,8.001,0.00
+256,vcvttps2dq,convert,8,16,8,0,3,8.001,0.01
+256,vcvttps2dq,convert,8,20,8,0,3,8.489,5.64
+256,vcvttps2dq,convert,8,22,12,0,3,9.763,16.87
+256,vcvttps2dq,convert,8,22,12,1,3,9.882,17.79
+512,vcvttps2dq,convert,8,0,0,0,4,8.000,0.00
+512,vcvttps2dq,convert,8,16,0,0,4,8.013,0.02
+512,vcvttps2dq,convert,8,16,4,0,4,8.021,0.01
+512,vcvttps2dq,convert,8,16,7,0,4,8.027,0.04
+256,vcvtps2pd,convert,4,0,0,0,2,8.001,0.00
+256,vcvtps2pd,convert,4,16,8,0,3,8.000,0.01
+256,vcvtps2pd,convert,4,20,8,0,3,8.002,0.02
+256,vcvtps2pd,convert,4,22,12,0,3,9.464,13.84
+256,vcvtps2pd,convert,4,22,12,1,3,9.633,15.55
+512,vcvtps2pd,convert,4,0,0,0,4,7.999,0.00
+512,vcvtps2pd,convert,4,16,0,0,4,8.011,0.01
+512,vcvtps2pd,convert,4,16,4,0,4,8.017,0.00
+512,vcvtps2pd,convert,4,16,7,0,4,8.024,0.00
+256,vrndscaleps,convert,8,0,0,0,2,8.005,0.03
+256,vrndscaleps,convert,8,16,8,0,3,9.678,16.33
+256,vrndscaleps,convert,8,20,8,0,3,10.540,23.02
+256,vrndscaleps,convert,8,22,12,0,3,11.496,17.84
+256,vrndscaleps,convert,8,22,12,1,3,11.579,15.52
+512,vrndscaleps,convert,8,0,0,0,4,8.002,0.03
+512,vrndscaleps,convert,8,16,0,0,,9.524,14.81
+512,vrndscaleps,convert,8,16,4,0,4,10.005,0.04
+512,vrndscaleps,convert,8,16,7,0,4,11.552,0.37
+256,vpshufb,shuffle,8,0,0,0,2,8.007,0.05
+256,vpshufb,shuffle,8,16,8,0,,8.521,5.80
+256,vpshufb,shuffle,8,20,8,0,,8.488,5.39
+256,vpshufb,shuffle,8,22,12,0,3,9.389,13.47
+256,vpshufb,shuffle,8,22,12,1,3,9.445,13.81
+512,vpshufb,shuffle,8,0,0,0,2,8.000,0.00
+512,vpshufb,shuffle,8,16,0,0,3,8.009,0.06
+512,vpshufb,shuffle,8,16,4,0,3,9.366,13.68
+512,vpshufb,shuffle,8,16,7,0,3,10.436,22.45
+256,vpunpcklbw,shuffle,8,0,0,0,2,7.999,0.00
+256,vpunpcklbw,shuffle,8,16,8,0,,8.432,4.90
+256,vpunpcklbw,shuffle,8,20,8,0,,8.330,3.72
+256,vpunpcklbw,shuffle,8,22,12,0,3,9.382,13.41
+256,vpunpcklbw,shuffle,8,22,12,1,3,9.457,13.80
+512,vpunpcklbw,shuffle,8,0,0,0,2,8.000,0.00
+512,vpunpcklbw,shuffle,8,16,0,0,3,8.009,0.06
+512,vpunpcklbw,shuffle,8,16,4,0,3,9.373,13.67
+512,vpunpcklbw,shuffle,8,16,7,0,3,10.440,22.44
+256,vpunpckhqdq,shuffle,8,0,0,0,,8.060,0.77
+256,vpunpckhqdq,shuffle,8,16,8,0,,8.474,5.36
+256,vpunpckhqdq,shuffle,8,20,8,0,,8.764,8.21
+256,vpunpckhqdq,shuffle,8,22,12,0,3,9.378,13.39
+256,vpunpckhqdq,shuffle,8,22,12,1,3,9.456,13.85
+512,vpunpckhqdq,shuffle,8,0,0,0,2,8.000,0.00
+512,vpunpckhqdq,shuffle,8,16,0,0,3,8.009,0.06
+512,vpunpckhqdq,shuffle,8,16,4,0,3,9.371,13.65
+512,vpunpckhqdq,shuffle,8,16,7,0,3,10.439,22.43
+256,vunpcklps,shuffle,8,0,0,0,2,8.005,0.04
+256,vunpcklps,shuffle,8,16,8,0,2,8.009,0.11
+256,vunpcklps,shuffle,8,20,8,0,,8.020,0.25
+256,vunpcklps,shuffle,8,22,12,0,3,9.368,13.14
+256,vunpcklps,shuffle,8,22,12,1,3,9.430,13.68
+512,vunpcklps,shuffle,8,0,0,0,2,8.000,0.00
+512,vunpcklps,shuffle,8,16,0,0,3,8.009,0.06
+512,vunpcklps,shuffle,8,16,4,0,3,9.368,13.62
+512,vunpcklps,shuffle,8,16,7,0,3,10.436,22.42
+256,vpackuswb,shuffle,8,0,0,0,,8.021,0.25
+256,vpackuswb,shuffle,8,16,8,0,,8.154,1.85
+256,vpackuswb,shuffle,8,20,8,0,,8.313,3.55
+256,vpackuswb,shuffle,8,22,12,0,3,9.361,13.12
+256,vpackuswb,shuffle,8,22,12,1,3,9.416,13.63
+512,vpackuswb,shuffle,8,0,0,0,2,8.001,0.00
+512,vpackuswb,shuffle,8,16,0,0,3,8.009,0.06
+512,vpackuswb,shuffle,8,16,4,0,3,9.374,13.68
+512,vpackuswb,shuffle,8,16,7,0,3,10.440,22.58
+256,vpermd,shuffle,8,0,0,0,2,8.005,0.05
+256,vpermd,shuffle,8,16,8,0,,8.231,2.75
+256,vpermd,shuffle,8,20,8,0,,8.468,5.25
+256,vpermd,shuffle,8,22,12,0,3,9.364,13.21
+256,vpermd,shuffle,8,22,12,1,3,9.425,13.63
+512,vpermd,shuffle,8,0,0,0,2,8.000,0.00
+512,vpermd,shuffle,8,16,0,0,3,8.009,0.06
+512,vpermd,shuffle,8,16,4,0,3,9.373,13.68
+512,vpermd,shuffle,8,16,7,0,3,10.441,22.58
+256,vpermps,shuffle,8,0,0,0,2,8.000,0.00
+256,vpermps,shuffle,8,16,8,0,,8.181,2.15
+256,vpermps,shuffle,8,20,8,0,,8.019,0.22
+256,vpermps,shuffle,8,22,12,0,3,9.363,13.23
+256,vpermps,shuffle,8,22,12,1,3,9.422,13.64
+512,vpermps,shuffle,8,0,0,0,2,8.000,0.00
+512,vpermps,shuffle,8,16,0,0,3,8.009,0.06
+512,vpermps,shuffle,8,16,4,0,3,9.374,13.67
+512,vpermps,shuffle,8,16,7,0,3,10.440,22.57
+256,vpermq,shuffle,8,0,0,0,2,8.000,0.00
+256,vpermq,shuffle,8,16,8,0,2,8.093,1.13
+256,vpermq,shuffle,8,20,8,0,,8.027,0.31
+256,vpermq,shuffle,8,22,12,0,3,9.370,13.29
+256,vpermq,shuffle,8,22,12,1,3,9.411,13.56
+512,vpermq,shuffle,8,0,0,0,2,8.000,0.00
+512,vpermq,shuffle,8,16,0,0,3,8.009,0.06
+512,vpermq,shuffle,8,16,4,0,3,9.372,13.69
+512,vpermq,shuffle,8,16,7,0,3,10.437,22.53
+256,vpermb,shuffle,8,0,0,0,2,8.000,0.00
+256,vpermb,shuffle,8,16,8,0,,8.079,0.95
+256,vpermb,shuffle,8,20,8,0,,8.026,0.27
+256,vpermb,shuffle,8,22,12,0,3,9.361,13.21
+256,vpermb,shuffle,8,22,12,1,3,9.422,13.63
+512,vpermb,shuffle,8,0,0,0,2,8.000,0.00
+512,vpermb,shuffle,8,16,0,0,3,7.998,0.00
+512,vpermb,shuffle,8,16,4,0,3,9.368,13.65
+512,vpermb,shuffle,8,16,7,0,3,10.438,22.58
+256,vpermi2d,shuffle,8,0,0,0,2,8.000,0.00
+256,vpermi2d,shuffle,8,16,8,0,2,8.009,0.10
+256,vpermi2d,shuffle,8,20,8,0,,8.012,0.07
+256,vpermi2d,shuffle,8,22,12,0,3,9.372,13.31
+256,vpermi2d,shuffle,8,22,12,1,3,9.411,13.59
+512,vpermi2d,shuffle,8,0,0,0,2,8.000,0.00
+512,vpermi2d,shuffle,8,16,0,0,3,8.009,0.00
+512,vpermi2d,shuffle,8,16,4,0,3,9.380,13.72
+512,vpermi2d,shuffle,8,16,7,0,3,10.436,22.58
+256,vpermt2ps,shuffle,8,0,0,0,2,8.000,0.00
+256,vpermt2ps,shuffle,8,16,8,0,,8.226,2.71
+256,vpermt2ps,shuffle,8,20,8,0,,8.033,0.35
+256,vpermt2ps,shuffle,8,22,12,0,3,9.352,13.16
+256,vpermt2ps,shuffle,8,22,12,1,3,9.405,13.58
+512,vpermt2ps,shuffle,8,0,0,0,2,8.000,0.00
+512,vpermt2ps,shuffle,8,16,0,0,3,8.009,0.01
+512,vpermt2ps,shuffle,8,16,4,0,3,9.379,13.73
+512,vpermt2ps,shuffle,8,16,7,0,3,10.441,22.59
+256,vpermi2b,shuffle,4,0,0,0,2,8.003,0.03
+256,vpermi2b,shuffle,4,16,8,0,3,8.001,0.00
+256,vpermi2b,shuffle,4,20,8,0,,8.534,6.12
+256,vpermi2b,shuffle,4,22,12,0,,10.042,18.70
+256,vpermi2b,shuffle,4,22,12,1,3,9.938,14.99
+512,vpermi2b,shuffle,4,0,0,0,2,8.000,0.00
+512,vpermi2b,shuffle,4,16,0,0,3,9.363,13.50
+512,vpermi2b,shuffle,4,16,4,0,3,10.770,24.99
+512,vpermi2b,shuffle,4,16,7,0,3,11.567,17.06
+256,vpalignr,shuffle,8,0,0,0,,8.021,0.25
+256,vpalignr,shuffle,8,16,8,0,,8.199,2.39
+256,vpalignr,shuffle,8,20,8,0,,8.023,0.25
+256,vpalignr,shuffle,8,22,12,0,3,9.365,13.13
+256,vpalignr,shuffle,8,22,12,1,3,9.431,13.65
+512,vpalignr,shuffle,8,0,0,0,2,8.000,0.00
+512,vpalignr,shuffle,8,16,0,0,3,8.009,0.06
+512,vpalignr,shuffle,8,16,4,0,3,9.376,13.69
+512,vpalignr,shuffle,8,16,7,0,3,10.439,22.44
+256,valignd,shuffle,8,0,0,0,,8.025,0.30
+256,valignd,shuffle,8,16,8,0,,8.162,1.95
+256,valignd,shuffle,8,20,8,0,,8.982,10.40
+256,valignd,shuffle,8,22,12,0,3,9.358,13.15
+256,valignd,shuffle,8,22,12,1,3,9.419,13.62
+512,valignd,shuffle,8,0,0,0,2,8.000,0.00
+512,valignd,shuffle,8,16,0,0,3,8.009,0.06
+512,valignd,shuffle,8,16,4,0,3,9.373,13.67
+512,valignd,shuffle,8,16,7,0,3,10.440,22.57
+256,vshufps,shuffle,8,0,0,0,2,8.002,0.00
+256,vshufps,shuffle,8,16,8,0,,8.427,4.86
+256,vshufps,shuffle,8,20,8,0,,8.540,5.93
+256,vshufps,shuffle,8,22,12,0,3,9.374,13.36
+256,vshufps,shuffle,8,22,12,1,3,9.436,13.76
+512,vshufps,shuffle,8,0,0,0,2,8.000,0.00
+512,vshufps,shuffle,8,16,0,0,3,8.009,0.06
+512,vshufps,shuffle,8,16,4,0,3,9.374,13.68
+512,vshufps,shuffle,8,16,7,0,3,10.440,22.45
+256,vshufi32x4,shuffle,8,0,0,0,2,8.000,0.00
+256,vshufi32x4,shuffle,8,16,8,0,,8.392,4.57
+256,vshufi32x4,shuffle,8,20,8,0,,8.021,0.26
+256,vshufi32x4,shuffle,8,22,12,0,3,9.359,13.12
+256,vshufi32x4,shuffle,8,22,12,1,3,9.420,13.68
+512,vshufi32x4,shuffle,8,0,0,0,2,8.000,0.00
+512,vshufi32x4,shuffle,8,16,0,0,3,8.009,0.06
+512,vshufi32x4,shuffle,8,16,4,0,3,9.373,13.68
+512,vshufi32x4,shuffle,8,16,7,0,3,10.443,22.57
+256,vpbroadcastb reg,shuffle,8,0,0,0,2,8.004,0.03
+256,vpbroadcastb reg,shuffle,8,16,8,0,,8.106,1.27
+256,vpbroadcastb reg,shuffle,8,20,8,0,,8.018,0.20
+256,vpbroadcastb reg,shuffle,8,22,12,0,3,9.370,13.24
+256,vpbroadcastb reg,shuffle,8,22,12,1,3,9.413,13.61
+512,vpbroadcastb reg,shuffle,8,0,0,0,2,8.001,0.00
+512,vpbroadcastb reg,shuffle,8,16,0,0,3,8.009,0.06
+512,vpbroadcastb reg,shuffle,8,16,4,0,3,9.373,13.67
+512,vpbroadcastb reg,shuffle,8,16,7,0,3,10.439,22.57
+256,vpmovzxbw reg,shuffle,8,0,0,0,,8.008,0.09
+256,vpmovzxbw reg,shuffle,8,16,8,0,2,8.007,0.07
+256,vpmovzxbw reg,shuffle,8,20,8,0,,8.701,7.65
+256,vpmovzxbw reg,shuffle,8,22,12,0,3,9.356,13.24
+256,vpmovzxbw reg,shuffle,8,22,12,1,3,9.403,13.54
+512,vpmovzxbw reg,shuffle,8,0,0,0,2,8.001,0.00
+512,vpmovzxbw reg,shuffle,8,16,0,0,3,8.009,0.06
+512,vpmovzxbw reg,shuffle,8,16,4,0,3,9.373,13.68
+512,vpmovzxbw reg,shuffle,8,16,7,0,3,10.438,22.60
+256,vpcompressd,shuffle,4,0,0,0,2,8.000,0.00
+256,vpcompressd,shuffle,4,16,8,0,2,8.020,0.26
+256,vpcompressd,shuffle,4,20,8,0,,8.894,9.56
+256,vpcompressd,shuffle,4,22,12,0,3,9.374,13.28
+256,vpcompressd,shuffle,4,22,12,1,3,9.404,13.58
+512,vpcompressd,shuffle,4,0,0,0,2,8.000,0.00
+512,vpcompressd,shuffle,4,16,0,0,3,8.007,0.03
+512,vpcompressd,shuffle,4,16,4,0,3,9.378,13.71
+512,vpcompressd,shuffle,4,16,7,0,3,10.446,22.44
+256,vpexpandd,shuffle,4,0,0,0,2,8.003,0.03
+256,vpexpandd,shuffle,4,16,8,0,,8.125,1.53
+256,vpexpandd,shuffle,4,20,8,0,,8.811,8.74
+256,vpexpandd,shuffle,4,22,12,0,3,9.363,13.19
+256,vpexpandd,shuffle,4,22,12,1,3,9.400,13.52
+512,vpexpandd,shuffle,4,0,0,0,2,8.000,0.00
+512,vpexpandd,shuffle,4,16,0,0,3,8.007,0.03
+512,vpexpandd,shuffle,4,16,4,0,3,9.379,13.70
+512,vpexpandd,shuffle,4,16,7,0,3,10.445,22.43
+256,vpsadbw,other,8,0,0,0,2,8.003,0.03
+256,vpsadbw,other,8,16,8,0,2,8.547,5.48
+256,vpsadbw,other,8,20,8,0,,8.866,8.90
+256,vpsadbw,other,8,22,12,0,,10.587,15.38
+256,vpsadbw,other,8,22,12,1,3,10.298,15.37
+512,vpsadbw,other,8,0,0,0,2,8.000,0.00
+512,vpsadbw,other,8,16,0,0,3,8.009,0.06
+512,vpsadbw,other,8,16,4,0,3,9.920,15.85
+512,vpsadbw,other,8,16,7,0,3,10.517,22.33
+256,vgf2p8mulb,other,8,0,0,0,2,8.006,0.05
+256,vgf2p8mulb,other,8,16,8,0,,8.061,0.73
+256,vgf2p8mulb,other,8,20,8,0,,8.322,3.64
+256,vgf2p8mulb,other,8,22,12,0,3,9.375,13.52
+256,vgf2p8mulb,other,8,22,12,1,3,9.451,14.01
+512,vgf2p8mulb,other,8,0,0,0,2,8.001,0.00
+512,vgf2p8mulb,other,8,16,0,0,3,8.009,0.07
+512,vgf2p8mulb,other,8,16,4,0,3,9.380,13.84
+512,vgf2p8mulb,other,8,16,7,0,3,10.253,21.14
+256,vaesenc,other,8,0,0,0,2,8.000,0.00
+256,vaesenc,other,8,16,8,0,,8.359,4.11
+256,vaesenc,other,8,20,8,0,,8.430,4.79
+256,vaesenc,other,8,22,12,0,3,9.373,13.48
+256,vaesenc,other,8,22,12,1,3,9.452,14.01
+512,vaesenc,other,8,0,0,0,2,8.001,0.00
+512,vaesenc,other,8,16,0,0,3,8.009,0.06
+512,vaesenc,other,8,16,4,0,3,9.380,13.83
+512,vaesenc,other,8,16,7,0,3,10.246,21.15
+256,vpmultishiftqb,other,8,0,0,0,2,8.003,0.03
+256,vpmultishiftqb,other,8,16,8,0,2,8.068,0.83
+256,vpmultishiftqb,other,8,20,8,0,,8.026,0.31
+256,vpmultishiftqb,other,8,22,12,0,3,9.361,13.26
+256,vpmultishiftqb,other,8,22,12,1,3,9.401,13.54
+512,vpmultishiftqb,other,8,0,0,0,2,8.000,0.00
+512,vpmultishiftqb,other,8,16,0,0,3,7.991,0.00
+512,vpmultishiftqb,other,8,16,4,0,3,9.373,13.67
+512,vpmultishiftqb,other,8,16,7,0,3,10.441,22.56
+256,vpclmulqdq,other,4,0,0,0,2,8.014,0.15
+256,vpclmulqdq,other,4,16,8,0,,8.004,0.04
+256,vpclmulqdq,other,4,20,8,0,,8.005,0.04
+256,vpclmulqdq,other,4,22,12,0,,9.663,15.81
+256,vpclmulqdq,other,4,22,12,1,3,8.785,7.67
+512,vpclmulqdq,other,4,0,0,0,2,8.002,0.00
+512,vpclmulqdq,other,4,16,0,0,2,8.005,0.02
+512,vpclmulqdq,other,4,16,4,0,3,8.009,0.00
+512,vpclmulqdq,other,4,16,7,0,3,9.015,11.00
+256,vpopcntb,other,8,0,0,0,2,8.000,0.00
+256,vpopcntb,other,8,16,8,0,2,8.105,1.28
+256,vpopcntb,other,8,20,8,0,,8.340,3.86
+256,vpopcntb,other,8,22,12,0,3,9.352,13.20
+256,vpopcntb,other,8,22,12,1,3,9.399,13.54
+512,vpopcntb,other,8,0,0,0,2,8.000,0.00
+512,vpopcntb,other,8,16,0,0,3,8.009,0.05
+512,vpopcntb,other,8,16,4,0,3,9.372,13.67
+512,vpopcntb,other,8,16,7,0,3,10.439,22.59
+256,vplzcntd,other,8,0,0,0,2,8.001,0.00
+256,vplzcntd,other,8,16,8,0,3,8.001,0.01
+256,vplzcntd,other,8,20,8,0,3,8.500,5.79
+256,vplzcntd,other,8,22,12,0,3,9.760,16.79
+256,vplzcntd,other,8,22,12,1,3,9.861,17.78
+512,vplzcntd,other,8,0,0,0,4,8.001,0.00
+512,vplzcntd,other,8,16,0,0,4,8.013,0.02
+512,vplzcntd,other,8,16,4,0,4,8.020,0.00
+512,vplzcntd,other,8,16,7,0,4,8.027,0.05
+256,vpconflictd,other,1,0,0,0,2,10.582,0.84
+256,vpconflictd,other,1,16,8,0,,12.228,0.02
+256,vpconflictd,other,1,20,8,0,,13.999,5.65
+256,vpconflictd,other,1,22,12,0,,13.733,1.63
+256,vpconflictd,other,1,22,12,1,3,13.001,0.01
+512,vpconflictd,other,1,0,0,0,2,19.222,0.02
+512,vpconflictd,other,1,16,0,0,3,19.494,0.03
+512,vpconflictd,other,1,16,4,0,3,20.997,0.02
+512,vpconflictd,other,1,16,7,0,3,22.109,0.02
+256,vpcmpeqb k,mask,8,0,0,0,,8.016,0.20
+256,vpcmpeqb k,mask,8,16,8,0,2,8.054,0.67
+256,vpcmpeqb k,mask,8,20,8,0,,8.029,0.34
+256,vpcmpeqb k,mask,8,22,12,0,3,9.363,13.36
+256,vpcmpeqb k,mask,8,22,12,1,3,9.384,13.45
+512,vpcmpeqb k,mask,8,0,0,0,2,8.000,0.00
+512,vpcmpeqb k,mask,8,16,0,0,,8.838,9.11
+512,vpcmpeqb k,mask,8,16,4,0,3,9.376,13.68
+512,vpcmpeqb k,mask,8,16,7,0,3,10.441,22.56
+256,vcmpps k,mask,8,0,0,0,,8.015,0.18
+256,vcmpps k,mask,8,16,8,0,2,8.014,0.17
+256,vcmpps k,mask,8,20,8,0,,8.025,0.29
+256,vcmpps k,mask,8,22,12,0,3,9.328,13.04
+256,vcmpps k,mask,8,22,12,1,3,9.396,13.55
+512,vcmpps k,mask,8,0,0,0,2,8.000,0.00
+512,vcmpps k,mask,8,16,0,0,,8.492,5.55
+512,vcmpps k,mask,8,16,4,0,3,9.375,13.66
+512,vcmpps k,mask,8,16,7,0,3,10.441,22.55
+256,vptestmd k,mask,8,0,0,0,2,8.000,0.00
+256,vptestmd k,mask,8,16,8,0,,8.092,1.12
+256,vptestmd k,mask,8,20,8,0,,8.010,0.09
+256,vptestmd k,mask,8,22,12,0,3,9.367,13.36
+256,vptestmd k,mask,8,22,12,1,3,9.373,13.34
+512,vptestmd k,mask,8,0,0,0,2,8.008,0.09
+512,vptestmd k,mask,8,16,0,0,,8.906,9.78
+512,vptestmd k,mask,8,16,4,0,3,9.373,13.65
+512,vptestmd k,mask,8,16,7,0,3,10.442,22.56
+256,vpaddd {k1},mask,8,0,0,0,,8.021,0.27
+256,vpaddd {k1},mask,8,16,8,0,,8.368,4.24
+256,vpaddd {k1},mask,8,20,8,0,,8.503,5.55
+256,vpaddd {k1},mask,8,22,12,0,,9.392,13.47
+256,vpaddd {k1},mask,8,22,12,1,3,9.469,14.09
+512,vpaddd {k1},mask,8,0,0,0,2,8.001,0.00
+512,vpaddd {k1},mask,8,16,0,0,3,8.011,0.00
+512,vpaddd {k1},mask,8,16,4,0,3,9.378,13.75
+512,vpaddd {k1},mask,8,16,7,0,3,10.392,22.16
+256,vaddps {k1}{z},mask,8,0,0,0,2,8.002,0.00
+256,vaddps {k1}{z},mask,8,16,8,0,3,8.001,0.00
+256,vaddps {k1}{z},mask,8,20,8,0,3,7.999,0.00
+256,vaddps {k1}{z},mask,8,22,12,0,3,9.149,11.36
+256,vaddps {k1}{z},mask,8,22,12,1,3,9.387,13.45
+512,vaddps {k1}{z},mask,8,0,0,0,4,8.000,0.00
+512,vaddps {k1}{z},mask,8,16,0,0,4,8.012,0.01
+512,vaddps {k1}{z},mask,8,16,4,0,4,8.019,0.00
+512,vaddps {k1}{z},mask,8,16,7,0,4,8.026,0.05
+256,vpblendmd,mask,8,0,0,0,2,8.006,0.05
+256,vpblendmd,mask,8,16,8,0,,8.310,3.58
+256,vpblendmd,mask,8,20,8,0,,8.564,6.17
+256,vpblendmd,mask,8,22,12,0,3,9.387,13.70
+256,vpblendmd,mask,8,22,12,1,3,9.450,14.06
+512,vpblendmd,mask,8,0,0,0,2,8.001,0.00
+512,vpblendmd,mask,8,16,0,0,3,8.013,0.02
+512,vpblendmd,mask,8,16,4,0,3,9.356,13.82
+512,vpblendmd,mask,8,16,7,0,3,10.282,21.20
+256,vpmovm2d,mask,8,0,0,0,2,8.000,0.00
+256,vpmovm2d,mask,8,16,8,0,,8.246,2.89
+256,vpmovm2d,mask,8,20,8,0,,8.009,0.09
+256,vpmovm2d,mask,8,22,12,0,3,9.400,13.52
+256,vpmovm2d,mask,8,22,12,1,3,9.476,14.19
+512,vpmovm2d,mask,8,0,0,0,2,8.001,0.00
+512,vpmovm2d,mask,8,16,0,0,3,8.012,0.00
+512,vpmovm2d,mask,8,16,4,0,3,9.375,13.76
+512,vpmovm2d,mask,8,16,7,0,3,10.398,22.18
+256,kandw,mask,8,0,0,0,,8.024,0.30
+256,kandw,mask,8,16,8,0,,8.010,0.10
+256,kandw,mask,8,20,8,0,,8.223,2.64
+256,kandw,mask,8,22,12,0,,9.264,12.68
+256,kandw,mask,8,22,12,1,3,8.580,5.91
+512,kandw,mask,8,16,0,0,2,8.013,0.09
+512,kandw,mask,8,16,4,0,3,8.019,0.00
+512,kandw,mask,8,16,7,0,3,8.027,0.00
+256,vdivps,divide,1,0,0,0,2,8.001,0.00
+256,vdivps,divide,1,16,8,0,,8.012,0.11
+256,vdivps,divide,1,20,8,0,3,8.003,0.03
+256,vdivps,divide,1,22,12,0,3,8.023,0.00
+256,vdivps,divide,1,22,12,1,3,8.031,0.00
+512,vdivps,divide,1,0,0,0,4,10.003,13.51
+512,vdivps,divide,1,16,0,0,4,10.003,11.33
+512,vdivps,divide,1,16,4,0,4,10.003,5.24
+512,vdivps,divide,1,16,7,0,4,10.618,7.60
+256,vsqrtps,divide,1,0,0,0,2,8.001,0.00
+256,vsqrtps,divide,1,16,8,0,,8.012,0.11
+256,vsqrtps,divide,1,20,8,0,3,8.003,0.03
+256,vsqrtps,divide,1,22,12,0,3,8.025,0.00
+256,vsqrtps,divide,1,22,12,1,3,8.033,0.00
+512,vsqrtps,divide,1,0,0,0,4,12.014,25.29
+512,vsqrtps,divide,1,16,0,0,4,12.003,22.00
+512,vsqrtps,divide,1,16,4,0,4,12.016,11.93
+512,vsqrtps,divide,1,16,7,0,4,12.016,7.14
+256,vrcp14ps,divide,2,0,0,0,2,7.999,0.00
+256,vrcp14ps,divide,2,16,8,0,,8.020,0.19
+256,vrcp14ps,divide,2,20,8,0,,8.005,0.05
+256,vrcp14ps,divide,2,22,12,0,,8.502,5.51
+256,vrcp14ps,divide,2,22,12,1,3,8.564,5.77
+512,vrcp14ps,divide,2,0,0,0,2,8.000,0.00
+512,vrcp14ps,divide,2,16,0,0,3,8.004,0.00
+512,vrcp14ps,divide,2,16,4,0,3,8.993,11.01
+512,vrcp14ps,divide,2,16,7,0,3,9.689,16.39
+256,vpaddq,repeat,16,0,0,0,2,8.001,0.00
+256,vpaddq,repeat,16,16,0,0,,8.295,3.47
+256,vpaddq,repeat,16,20,0,0,,8.448,4.97
+256,vpaddq,repeat,16,22,0,0,,9.499,15.10
+256,vpaddq,repeat,16,22,0,1,3,8.595,5.97
+512,vpaddq,repeat,16,0,0,0,2,7.999,0.00
+512,vpaddq,repeat,16,16,0,0,3,10.882,25.56
+256,vpandd,repeat,16,0,0,0,,8.021,0.26
+256,vpandd,repeat,16,16,0,0,,8.407,4.77
+256,vpandd,repeat,16,20,0,0,,8.230,2.63
+256,vpandd,repeat,16,22,0,0,,9.106,11.42
+256,vpandd,repeat,16,22,0,1,3,8.595,5.95
+512,vpandd,repeat,16,0,0,0,2,8.001,0.01
+512,vpandd,repeat,16,16,0,0,3,10.879,25.54
+256,vaddps,repeat,16,0,0,0,2,8.001,0.00
+256,vaddps,repeat,16,16,0,0,,8.024,0.21
+256,vaddps,repeat,16,20,0,0,3,8.002,0.00
+256,vaddps,repeat,16,22,0,0,3,8.095,0.30
+256,vaddps,repeat,16,22,0,1,3,8.501,0.00
+512,vaddps,repeat,16,0,0,0,4,8.003,0.01
+512,vaddps,repeat,16,16,0,0,4,8.031,0.14
+256,vfmadd231ps,repeat,16,0,0,0,2,8.018,0.03
+256,vfmadd231ps,repeat,16,16,0,0,3,8.000,0.00
+256,vfmadd231ps,repeat,16,20,0,0,3,9.072,11.65
+256,vfmadd231ps,repeat,16,22,0,0,3,9.488,14.57
+256,vfmadd231ps,repeat,16,22,0,1,3,9.446,14.12
+512,vfmadd231ps,repeat,16,0,0,0,4,8.039,0.02
+512,vfmadd231ps,repeat,16,16,0,0,,9.572,15.32
+256,vpternlogd,repeat,16,0,0,0,2,8.002,0.02
+256,vpternlogd,repeat,16,16,0,0,,8.021,0.24
+256,vpternlogd,repeat,16,20,0,0,,8.213,2.51
+256,vpternlogd,repeat,16,22,0,0,,8.566,5.85
+256,vpternlogd,repeat,16,22,0,1,3,8.743,7.66
+512,vpternlogd,repeat,16,0,0,0,2,8.001,0.00
+512,vpternlogd,repeat,16,16,0,0,3,10.882,25.54
+256,not,scalar,8,0,0,0,2,8.112,0.03
+256,not,scalar,8,16,8,0,,8.197,0.10
+256,not,scalar,8,20,8,0,,8.516,4.06
+256,not,scalar,8,22,12,0,,8.398,2.65
+256,not,scalar,8,22,12,1,3,8.705,5.15
+512,not,scalar,8,16,0,0,2,8.168,0.03
+512,not,scalar,8,16,4,0,3,8.181,0.00
+512,not,scalar,8,16,7,0,3,8.199,0.00
+256,lea,scalar,8,0,0,0,2,8.000,0.00
+256,lea,scalar,8,16,8,0,,8.025,0.24
+256,lea,scalar,8,20,8,0,2,8.011,0.12
+256,lea,scalar,8,22,12,0,,9.220,12.44
+256,lea,scalar,8,22,12,1,3,8.558,5.81
+512,lea,scalar,8,16,0,0,2,8.006,0.04
+512,lea,scalar,8,16,4,0,3,8.007,0.00
+512,lea,scalar,8,16,7,0,3,8.011,0.00
+256,zmm load,load,4,0,0,0,,8.067,0.72
+256,zmm load,load,4,12,12,0,,8.196,2.26
+256,zmm load,load,4,16,16,0,,9.362,14.01
+256,zmm load,load,4,18,16,1,3,9.121,5.81
+512,zmm load,load,4,8,12,0,3,8.000,0.01
+512,zmm load,load,4,12,8,0,3,8.008,0.00
+512,zmm load,load,4,12,12,0,3,9.175,11.84
+256,ymm load,load,4,0,0,0,2,8.002,0.00
+256,ymm load,load,4,12,12,0,,8.048,0.46
+256,ymm load,load,4,16,16,0,,8.297,3.36
+256,ymm load,load,4,18,16,1,3,8.784,7.23
+512,ymm load,load,4,8,12,0,3,8.000,0.01
+512,ymm load,load,4,12,8,0,3,8.025,0.00
+512,ymm load,load,4,12,12,0,3,9.335,13.26
+256,xmm load,load,4,0,0,0,2,7.998,0.00
+256,xmm load,load,4,12,12,0,,8.058,0.56
+256,xmm load,load,4,16,16,0,,8.574,6.27
+256,xmm load,load,4,18,16,1,3,8.654,5.80
+512,xmm load,load,4,8,12,0,3,8.000,0.02
+512,xmm load,load,4,12,8,0,3,8.025,0.00
+512,xmm load,load,4,12,12,0,3,9.168,12.12
+256,gpr load,load,4,0,0,0,2,8.006,0.05
+256,gpr load,load,4,12,12,0,,8.049,0.47
+256,gpr load,load,4,16,16,0,,8.235,2.65
+256,gpr load,load,4,18,16,1,3,8.650,5.81
+512,gpr load,load,4,8,12,0,3,8.000,0.01
+512,gpr load,load,4,12,8,0,3,8.025,0.00
+512,gpr load,load,4,12,12,0,3,9.175,12.20
+256,vaddps [m],load,4,0,0,0,2,7.998,0.00
+256,vaddps [m],load,4,12,12,0,3,8.001,0.02
+256,vaddps [m],load,4,16,16,0,3,8.505,5.85
+256,vaddps [m],load,4,18,16,1,3,9.578,13.68
+512,vaddps [m],load,4,0,0,0,4,7.999,0.00
+512,vaddps [m],load,4,8,12,0,4,8.002,0.00
+512,vaddps [m],load,4,12,8,0,4,8.016,0.00
+512,vaddps [m],load,4,12,12,0,4,8.025,0.00
+256,vpaddq [m],load,4,0,0,0,2,8.005,0.04
+256,vpaddq [m],load,4,12,12,0,,8.592,6.60
+256,vpaddq [m],load,4,16,16,0,,8.560,6.45
+256,vpaddq [m],load,4,18,16,1,3,9.600,13.83
+512,vpaddq [m],load,4,0,0,0,2,7.999,0.00
+512,vpaddq [m],load,4,8,12,0,3,9.298,13.34
+512,vpaddq [m],load,4,12,8,0,3,9.173,11.83
+512,vpaddq [m],load,4,12,12,0,3,10.469,22.43
+256,vbroadcastss [m],load,4,0,0,0,2,8.006,0.06
+256,vbroadcastss [m],load,4,12,12,0,,8.006,0.08
+256,vbroadcastss [m],load,4,16,16,0,,8.017,0.20
+256,vbroadcastss [m],load,4,18,16,1,3,8.656,5.82
+512,vbroadcastss [m],load,4,0,0,0,,8.053,0.57
+512,vbroadcastss [m],load,4,8,12,0,3,7.999,0.00
+512,vbroadcastss [m],load,4,12,8,0,3,8.029,0.00
+512,vbroadcastss [m],load,4,12,12,0,3,9.181,12.20
+256,vmovdqu32 {k1}{z} [m],load,4,0,0,0,2,8.005,0.04
+256,vmovdqu32 {k1}{z} [m],load,4,12,12,0,,8.461,5.19
+256,vmovdqu32 {k1}{z} [m],load,4,16,16,0,,8.964,10.67
+256,vmovdqu32 {k1}{z} [m],load,4,18,16,1,3,9.604,13.82
+512,vmovdqu32 {k1}{z} [m],load,4,0,0,0,2,7.999,0.00
+512,vmovdqu32 {k1}{z} [m],load,4,8,12,0,3,9.298,13.35
+512,vmovdqu32 {k1}{z} [m],load,4,12,8,0,3,9.172,11.83
+512,vmovdqu32 {k1}{z} [m],load,4,12,12,0,3,10.465,22.40
+256,vpmovzxbw [m],load,4,0,0,0,2,7.999,0.00
+256,vpmovzxbw [m],load,4,12,12,0,2,8.006,0.06
+256,vpmovzxbw [m],load,4,16,16,0,,9.736,17.11
+256,vpmovzxbw [m],load,4,18,16,1,3,9.522,13.32
+512,vpmovzxbw [m],load,4,0,0,0,2,8.001,0.00
+512,vpmovzxbw [m],load,4,8,12,0,3,9.254,13.16
+512,vpmovzxbw [m],load,4,12,8,0,3,9.021,11.07
+512,vpmovzxbw [m],load,4,12,12,0,3,9.967,18.79
+256,prefetcht0,load,4,0,0,0,2,8.006,0.05
+256,prefetcht0,load,4,12,12,0,,8.067,0.63
+256,prefetcht0,load,4,16,16,0,,8.004,0.03
+256,prefetcht0,load,4,18,16,1,3,8.163,1.94
+512,prefetcht0,load,4,8,12,0,3,8.000,0.00
+512,prefetcht0,load,4,12,8,0,3,8.001,0.00
+512,prefetcht0,load,4,12,12,0,3,8.627,7.12
+256,zmm store,store,4,0,0,0,2,7.999,0.00
+256,zmm store,store,4,12,12,0,,7.999,0.04
+256,zmm store,store,4,16,16,0,3,8.022,0.25
+256,zmm store,store,4,18,16,1,3,8.502,0.02
+512,zmm store,store,4,8,12,0,3,8.000,0.00
+512,zmm store,store,4,12,8,0,3,8.000,0.00
+512,zmm store,store,4,12,12,0,3,9.157,12.12
+256,ymm store,store,4,0,0,0,2,8.005,0.05
+256,ymm store,store,4,12,12,0,,8.006,0.08
+256,ymm store,store,4,16,16,0,,8.003,0.03
+256,ymm store,store,4,18,16,1,3,8.483,5.62
+512,ymm store,store,4,8,12,0,3,8.000,0.02
+512,ymm store,store,4,12,8,0,3,7.999,0.01
+512,ymm store,store,4,12,12,0,3,8.815,9.03
+256,xmm store,store,4,0,0,0,2,8.002,0.00
+256,xmm store,store,4,12,12,0,,8.005,0.03
+256,xmm store,store,4,16,16,0,,8.008,0.06
+256,xmm store,store,4,18,16,1,3,8.341,3.99
+512,xmm store,store,4,8,12,0,3,8.000,0.00
+512,xmm store,store,4,12,8,0,3,8.000,0.01
+512,xmm store,store,4,12,12,0,3,8.535,6.16
+256,gpr store,store,4,0,0,0,2,8.005,0.04
+256,gpr store,store,4,12,12,0,,8.003,0.03
+256,gpr store,store,4,16,16,0,,8.008,0.06
+256,gpr store,store,4,18,16,1,3,8.339,4.00
+512,gpr store,store,4,8,12,0,3,8.001,0.02
+512,gpr store,store,4,12,8,0,3,8.000,0.00
+512,gpr store,store,4,12,12,0,3,8.534,6.16
+256,vmovdqu32 store {k1},store,4,0,0,0,2,7.998,0.00
+256,vmovdqu32 store {k1},store,4,12,12,0,,8.004,0.04
+256,vmovdqu32 store {k1},store,4,16,16,0,,8.005,0.04
+256,vmovdqu32 store {k1},store,4,18,16,1,3,8.502,5.80
+512,vmovdqu32 store {k1},store,4,0,0,0,2,8.003,0.04
+512,vmovdqu32 store {k1},store,4,8,12,0,3,8.001,0.01
+512,vmovdqu32 store {k1},store,4,12,8,0,3,8.000,0.00
+512,vmovdqu32 store {k1},store,4,12,12,0,3,9.157,12.11
+256,vpgatherdd,gather,1,0,0,0,,8.066,0.75
+256,vpgatherdd,gather,1,8,16,0,,8.457,5.12
+256,vpgatherdd,gather,1,12,16,0,,9.581,15.77
+512,vpgatherdd,gather,1,0,0,0,2,8.186,0.54
+512,vpgatherdd,gather,1,8,8,0,3,12.390,7.98
+512,vpgatherdd,gather,1,8,12,0,3,12.392,6.84
+256,vpscatterdd,gather,1,0,0,0,2,9.001,0.01
+256,vpscatterdd,gather,1,8,16,0,2,11.000,0.00
+256,vpscatterdd,gather,1,12,16,0,2,11.002,0.00
+512,vpscatterdd,gather,1,0,0,0,2,13.004,0.02
+512,vpscatterdd,gather,1,8,8,0,2,14.007,0.03
+512,vpscatterdd,gather,1,8,12,0,2,15.006,0.03
+256,,,0,8,16,0,,8.034,0.34
+256,,,0,12,12,0,,8.016,0.14
+256,,,0,12,16,0,,8.038,0.36
+256,,,0,16,0,0,2,8.005,0.04
+256,,,0,16,0,1,2,8.000,0.00
+256,,,0,16,2,0,2,8.003,0.03
+256,,,0,16,2,1,2,8.000,0.00
+256,,,0,16,4,0,2,8.004,0.04
+256,,,0,16,4,1,2,8.000,0.00
+256,,,0,16,6,0,,8.053,0.47
+256,,,0,16,6,1,,8.021,0.19
+256,,,0,16,8,0,2,8.004,0.04
+256,,,0,16,8,1,3,8.004,0.03
+256,,,0,16,10,0,,8.056,0.53
+256,,,0,16,10,1,3,8.003,0.03
+256,,,0,16,12,0,,8.034,0.34
+256,,,0,16,12,1,3,8.005,0.03
+256,,,0,16,14,0,2,8.011,0.11
+256,,,0,16,14,1,3,8.005,0.05
+256,,,0,16,16,0,,8.004,0.03
+256,,,0,16,16,1,3,8.001,0.00
+256,,,0,16,18,0,,8.004,0.03
+256,,,0,16,18,1,3,8.001,0.00
+256,,,0,16,20,0,,8.594,6.50
+256,,,0,16,20,1,3,8.000,0.00
+256,,,0,16,22,0,,8.894,9.63
+256,,,0,16,22,1,3,8.004,0.03
+256,,,0,18,16,1,3,8.003,0.03
+256,,,0,20,0,0,,8.009,0.08
+256,,,0,20,0,1,2,8.000,0.00
+256,,,0,20,2,0,2,8.004,0.03
+256,,,0,20,2,1,2,7.999,0.00
+256,,,0,20,4,0,,8.024,0.21
+256,,,0,20,4,1,2,8.000,0.00
+256,,,0,20,6,0,,8.004,0.09
+256,,,0,20,6,1,2,8.005,0.04
+256,,,0,20,8,0,,8.047,0.47
+256,,,0,20,8,1,3,8.003,0.03
+256,,,0,20,10,0,,8.161,1.89
+256,,,0,20,10,1,3,8.007,0.02
+256,,,0,20,12,0,,8.003,0.02
+256,,,0,20,12,1,3,8.001,0.00
+256,,,0,20,14,0,3,7.991,0.03
+256,,,0,20,14,1,3,8.002,0.02
+256,,,0,20,16,0,,8.489,5.44
+256,,,0,20,16,1,3,8.021,0.30
+256,,,0,20,18,0,,9.085,11.57
+256,,,0,20,18,1,3,8.549,6.35
+256,,,0,20,20,0,,9.765,17.52
+256,,,0,20,20,1,3,9.058,11.50
+256,,,0,20,22,0,,10.022,19.50
+256,,,0,20,22,1,3,9.288,12.91
+256,,,0,22,0,0,2,8.003,0.03
+256,,,0,22,0,1,2,8.002,0.00
+256,,,0,22,2,0,,8.018,0.17
+256,,,0,22,2,1,2,8.004,0.00
+256,,,0,22,4,0,,8.009,0.09
+256,,,0,22,4,1,2,8.003,0.01
+256,,,0,22,6,0,2,8.193,2.24
+256,,,0,22,6,1,2,8.005,0.01
+256,,,0,22,8,0,,8.241,2.87
+256,,,0,22,8,1,3,8.010,0.00
+256,,,0,22,10,0,,8.016,0.10
+256,,,0,22,10,1,3,8.016,0.00
+256,,,0,22,12,0,,8.313,3.44
+256,,,0,22,12,1,3,8.025,0.00
+256,,,0,22,14,0,,8.930,9.79
+256,,,0,22,14,1,3,8.484,5.17
+256,,,0,22,16,0,,9.611,15.94
+256,,,0,22,16,1,3,8.869,9.06
+256,,,0,22,18,0,,9.984,18.96
+256,,,0,22,18,1,3,9.134,10.99
+256,,,0,22,20,0,,9.519,14.05
+256,,,0,22,20,1,3,9.512,13.81
+256,,,0,22,22,0,,9.902,17.07
+256,,,0,22,22,1,3,9.809,16.33
+512,,,0,8,0,0,2,8.000,0.00
+512,,,0,8,0,1,2,8.001,0.00
+512,,,0,8,2,0,2,8.006,0.05
+512,,,0,8,2,1,,8.006,0.05
+512,,,0,8,4,0,,8.019,0.21
+512,,,0,8,4,1,3,8.002,0.02
+512,,,0,8,6,0,,8.002,0.04
+512,,,0,8,6,1,3,8.002,0.02
+512,,,0,8,8,0,,8.016,0.16
+512,,,0,8,8,1,3,8.000,0.02
+512,,,0,8,10,0,3,8.004,0.02
+512,,,0,8,10,1,3,8.007,0.06
+512,,,0,8,12,0,3,8.001,0.01
+512,,,0,8,12,1,3,8.000,0.00
+512,,,0,8,14,0,3,8.001,0.02
+512,,,0,8,14,1,3,8.001,0.02
+512,,,0,8,16,0,3,8.484,5.64
+512,,,0,8,16,1,3,8.502,0.01
+512,,,0,12,0,0,2,8.005,0.05
+512,,,0,12,0,1,2,8.001,0.00
+512,,,0,12,2,0,2,8.000,0.00
+512,,,0,12,2,1,2,8.000,0.00
+512,,,0,12,4,0,,8.009,0.08
+512,,,0,12,4,1,3,8.000,0.00
+512,,,0,12,6,0,3,8.004,0.03
+512,,,0,12,6,1,3,8.004,0.00
+512,,,0,12,8,0,3,8.002,0.01
+512,,,0,12,8,1,3,8.002,0.02
+512,,,0,12,10,0,3,8.001,0.01
+512,,,0,12,10,1,3,8.000,0.00
+512,,,0,12,12,0,3,8.000,0.00
+512,,,0,12,12,1,3,8.191,2.29
+512,,,0,12,14,0,3,8.775,8.74
+512,,,0,12,14,1,3,9.083,11.60
+512,,,0,12,16,0,3,9.299,13.36
+512,,,0,12,16,1,3,9.726,12.31
+512,,,0,16,0,0,2,8.000,0.00
+512,,,0,16,0,1,2,8.000,0.01
+512,,,0,16,2,0,2,8.002,0.00
+512,,,0,16,2,1,2,8.002,0.00
+512,,,0,16,4,0,2,8.004,0.00
+512,,,0,16,4,1,2,8.505,5.81
+512,,,0,16,6,0,3,8.006,0.00
+512,,,0,16,6,1,3,8.007,0.00
+512,,,0,16,7,0,3,8.007,0.00
+512,,,0,16,8,0,3,8.008,0.01
+512,,,0,16,8,1,3,8.009,0.01
+512,,,0,16,10,0,3,8.514,5.82
+512,,,0,16,10,1,3,9.002,10.92
+512,,,0,16,12,0,3,9.174,11.84
+512,,,0,16,12,1,3,9.263,12.58
+512,,,0,16,14,0,3,9.807,17.33
+512,,,0,16,14,1,3,9.895,18.06
+512,,,0,16,16,0,3,10.466,22.41
+512,,,0,16,16,1,3,10.500,18.13

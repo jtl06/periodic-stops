@@ -50,7 +50,7 @@ loads     cycles   multiply-adds             loads         empty
    16      14.23              1.12             1.12            37%
 ```
 
-The loads never get past 1.12 per cycle, which is 144 in 128 cycles. Multiply-adds alone reach two per cycle, so on Ice Lake this limits loads, not arithmetic. The program reads the processor's cycle counters, so it needs AVX-512 and access to `perf` events.
+The loads never get past 1.12 per cycle, which is 144 in 128 cycles. Multiply-adds alone reach two per cycle, so on Ice Lake this limits loads, not arithmetic. [Stores count too](#which-instructions-count). The program reads the processor's cycle counters, so it needs AVX-512 and access to `perf` events.
 
 ## What it looks like
 
@@ -173,6 +173,46 @@ How far to trust this:
 **Ice Lake: the license makes no difference.** The data fit the same budget of 144 512-bit loads per 128 cycles at both licenses that 512-bit code uses, with or without integer and floating-point operations. Loops with only 128-bit and 256-bit instructions never stopped.
 
 `data/limits-*.csv` has every loop of these sweeps. They are other loops than the ones in `stops.cpp`, some with the same mix of instructions. `data/fit.py` prints the numbers above.
+
+## Which instructions count
+
+About 100 instructions were each put next to plain loads, and on Sapphire and Emerald Rapids next to integer adds as well.
+
+**Ice Lake counts only memory operations.** With 512-bit loads in the loop, 96 of 99 instructions without memory cost nothing: integer, logic, shuffles, multiplies, multiply-adds, masks, AES, division. The other three (`vpconflictd`, `vpclmulqdq`, `vsqrtps`) are too slow by themselves to tell. None of them was tested together with stores. The budget is 9 per 8 cycles, where a 512-bit load is 1:
+
+| Ice Lake, in 512-bit code | Weight |
+|---|---:|
+| any load into a `zmm` register, also a broadcast of 4 bytes | 1.00 |
+| load of 256 bits, 128 bits, 64 bits | 0.66, 0.51, 0.43 |
+| `prefetcht0` | 0.39 |
+| 512-bit store | 1.9 |
+| smaller stores | 1.0 to 1.6, no fixed weight |
+| `vpgatherdd`, `vpscatterdd` with 16 elements | 16 |
+
+So each element of a gather counts as much as a whole 512-bit load, and one gather per iteration is enough for stops: 14.2 cycles, 5 of them empty.
+
+**Sapphire and Emerald Rapids count arithmetic too, in three groups.** The weights are for 256-bit instructions at license 3, where a 256-bit load is 1:
+
+| Sapphire and Emerald Rapids, 256 bits | Weight |
+|---|---:|
+| integer add, logic, shift, shuffle, compare, AES, floating-point add | 0.77 to 0.87 |
+| floating-point multiply, multiply-add, minimum, maximum, conversion, `vpmuludq`, `vpmadd52luq`, `vplzcntd` | 1.01 to 1.11 |
+| 16-bit integer multiply (`vpmullw`, `vpmaddwd`), VNNI, half-precision (FP16) add, multiply, multiply-add | at most 0.28 |
+| 512-bit load | 1.4 |
+| load of 128 bits, 64 bits, broadcast of 4 bytes | 0.85 to 0.90 |
+| stores | 0.5 to 0.75 |
+
+Instructions of several uops weigh more. The third group costs no more than a scalar instruction such as `lea`; why is unknown.
+
+**In 512-bit code, floating point and multiplies nearly remove the stops.** They bring license 4. These loops have 16 loads and some integer adds, all 512 bits, plus 8 more instructions. Cycles per iteration, Sapphire Rapids first and Emerald Rapids second:
+
+| The 8 instructions | 4 adds | 7 adds |
+|---|---:|---:|
+| integer add, logic, shuffle | **9.4**, **9.4** | **10.2 to 10.4**, **10.1 to 10.4** |
+| floating-point add, 16-bit integer multiply, VNNI | 8.0, 8.0 | 8.0, 8.0 |
+| floating-point multiply, multiply-add | 8.0, 8.0 | 8.0, **8.5** |
+
+`data/instructions-*.csv` has every loop, and `data/instructions.py` prints all weights. Not tested: AMX. The 512-bit instructions on Sapphire and Emerald Rapids have no weights here, only the times.
 
 ## Seeing the stops with perf
 
