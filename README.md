@@ -20,7 +20,9 @@ ymm_4          16     16              10.41
 ymm_4_fp       16     16               8.01
 ```
 
-`ymm_4_fp` is `ymm_4` with one `vaddps` added per iteration. **More work, and it is back at full speed.** On this core the license counters show why: the floating-point instruction moves the core to a higher power license, which has a higher limit.
+`ymm_4_fp` is `ymm_4` with one `vaddps` added per iteration. **More work, and it is back at full speed.**
+
+The likely reason is the power license. An Intel core has a few of these levels. Heavier instructions make it ask for a higher one, which prepares the core for a higher peak current, sometimes at a lower clock. The counters show that `ymm_4` runs at license 1 and `ymm_4_fp` at license 3. So the integer loop seems to stay at a low license with a low limit and gets stopped, while the floating-point instruction asks for a higher license with more room.
 
 ## What it looks like
 
@@ -38,8 +40,6 @@ Alder Lake and Ice Lake do the same on a shorter scale:
   <img src="hosts-light.png" alt="Vector loads per cycle over 240 cycles on Alder Lake and Ice Lake: full speed with empty gaps, and no gaps once a floating-point add is in the loop">
 </picture>
 
-[Run it as a benchmark in Compiler Explorer](https://godbolt.org/z/MKsPc99T9)
-
 ## Results
 
 Cycles per iteration, 8.00 is full speed:
@@ -50,19 +50,17 @@ Cycles per iteration, 8.00 is full speed:
 | Ice Lake server (Xeon Gold 6314U, Platinum 8375C) | 8.00 | 8.00 | **14.18** | **14.18** | **14.18** |
 | Sapphire Rapids (Xeon Platinum 8488C) | **9.16** | 8.01 to **9.24** | 8.00 | **9.17 to 9.30** | 8.02 |
 | Emerald Rapids (Xeon Platinum 8559C) | **9.15** | 8.06 | 8.00 | **9.19** | 8.03 |
-| Granite Rapids (Xeon 6975P-C), approximate | **8.4** | **8.2 to 8.6** | 8.00 | **11.4** | **9.5** |
 | Zen 3 (Ryzen 7 7735U, EPYC 7R13) | 8.00 | 8.00 | | | |
 | Zen 4 (EPYC 9R14) | 8.5 | 8.5 | 16 | 16 | 16 |
 | Zen 5 (EPYC 9R45) | 8.00 | 8.00 | 8.00 | 8.00 | 8.00 |
 
-Zen 4 has no stops: it does one 512-bit load per cycle, so every `zmm` loop takes 16, and its `ymm` loops all take the same 8.4 to 8.5, light or heavy. On Granite Rapids the timing gives higher numbers than the cycle counter gave for similar loops.
+Zen 4 has no stops: it does one 512-bit load per cycle, so every `zmm` loop takes 16, and its `ymm` loops all take the same 8.4 to 8.5, light or heavy.
 
 | Core | Pattern |
 |---|---|
 | Ice Lake server | A fixed window of 128 cycles with a fixed budget. With 512-bit loads only, the budget is 144 loads; the rest of the window is empty. The windows follow a clock of their own, whenever the loop starts. |
 | Alder Lake P-core | Well over the limit: about 64 to 72 cycles running, then 8 to 32 stopped, almost always a multiple of 4. No fixed window. |
 | Sapphire and Emerald Rapids | Long stops of 64 cycles (`ymm_4`) or 128 (`zmm_3`). From the end of one to the start of the next: about 1,010 to 1,055 cycles on average. Shorter stops, mostly 8 to 23 cycles, come in between. In loops well over the limit the short stops take over: about 65 to 70 cycles running, then about 14 stopped. |
-| Granite Rapids | From timing only: a stop of about 120 cycles after about 1,000, and somewhat below full speed in between. |
 
 ## Seeing the stops with perf
 
@@ -116,7 +114,6 @@ It is not the [throttling during license changes](https://arxiv.org/abs/2106.050
 
 * Few machines: one or two of each kind.
 * On Sapphire and Emerald Rapids the time between long stops is close to 1,024 cycles, but that number is not proven.
-* Granite Rapids was only timed, on a virtual machine; there are no branch records or counters for it. It is also slow for its first 200 cycles or so, which may be a power license change.
 * Sapphire Rapids ran `ymm_4_fp` at 8.01 on some machines and at 9.24 on others. On one that gave 9.24, the same loop took 8.00 when it ran without a break, so the short runs of the table seem to cause it. The reason is unknown.
 * Close to the limit, some loops stop and slightly heavier ones do not. The reason is unknown.
 * The events are for Intel cores of these generations. Linux on x86-64 only.
