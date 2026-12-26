@@ -255,5 +255,6 @@ int main(int argc, char **argv) {
   }
   if (dropped) puts("- : no result, probably because another program is using this core. Try again.");
   if (narrow) puts("ymm_0 is already slower than 8 cycles here, so these numbers cannot tell whether the heavier loops stop.");
+  return 0;
 }
 #endif

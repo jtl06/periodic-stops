@@ -1,0 +1,109 @@
+Output of ./clock LOOP (4,096 iterations per run, sorted by the clock speed during the run; the two counter reads are included).
+
+One process running ymm_4 on Ice Lake took 12.07 cycles at nearly every clock speed. 52 others took 8.07, also right after 512-bit
+work on the same core. The reason is unknown; its output is the last one below.
+
+12th Gen Intel(R) Core(TM) i7-12650H (family 6, model 154)
+ymm_4
+  GHz  cycles/iteration   runs
+  1.8             10.62     20
+  3.2             10.59     38
+  3.4             10.69   1873
+  3.6             10.61     75
+  3.8             10.70   1769
+  4.0             10.70    192
+  4.2             10.69    176
+  4.4             10.69   2353
+  4.6             10.71    554
+  4.8             10.69   4574
+
+12th Gen Intel(R) Core(TM) i7-12650H (family 6, model 154)
+ymm_3
+  GHz  cycles/iteration   runs
+  1.8              9.38     22
+  2.2              9.44     23
+  3.0              9.35     38
+  3.2              9.32    229
+  3.4              9.34   1722
+  3.6              9.33     40
+  3.8              9.33   1912
+  4.0              9.32    158
+  4.2              9.34    104
+  4.4              9.34   2592
+  4.6              9.34    349
+  4.8              9.33   4472
+
+12th Gen Intel(R) Core(TM) i7-12650H (family 6, model 154)
+ymm_4_fp
+  GHz  cycles/iteration   runs
+  1.6              8.18     25
+  3.0              8.08     26
+  3.2              8.07    423
+  3.4              8.07   1519
+  3.6              8.07    509
+  3.8              8.07   2610
+  4.0              8.07    564
+  4.2              8.07    163
+  4.4              8.07   1714
+  4.6              8.07   4108
+
+Intel(R) Xeon(R) Gold 6314U CPU @ 2.30GHz (family 6, model 106)
+zmm_0
+  GHz  cycles/iteration   runs
+  0.6             14.44     69
+  0.8             14.28   1018
+  1.0             14.28     29
+  1.2             14.28     25
+  1.4             14.42     81
+  1.6             14.28    398
+  1.8             14.28    476
+  2.0             14.28   2883
+  2.2             14.28    495
+  2.4             14.28   6226
+
+Intel(R) Xeon(R) Gold 6314U CPU @ 2.30GHz (family 6, model 106)
+zmm_3
+  GHz  cycles/iteration   runs
+  0.6             14.44     62
+  0.8             14.28    978
+  1.0             14.28     40
+  1.2             14.28     39
+  1.4             14.44     59
+  1.6             14.28    351
+  1.8             14.28    471
+  2.0             14.28   2771
+  2.2             14.28    582
+  2.4             14.28   6346
+
+Intel(R) Xeon(R) Gold 6314U CPU @ 2.30GHz (family 6, model 106)
+ymm_4
+  GHz  cycles/iteration   runs
+  0.6              8.24     95
+  0.8              8.07   2520
+  1.0              8.07     61
+  1.2              8.07     38
+  1.4              8.23     33
+  1.6              8.07    299
+  1.8              8.07    544
+  2.0              8.07   1946
+  2.2              8.07    186
+  2.4              8.07   5027
+  2.6              8.07    236
+  2.8              8.07     41
+  3.0              8.07    176
+  3.4              8.07    491
+
+The odd one:
+Intel(R) Xeon(R) Gold 6314U CPU @ 2.30GHz (family 6, model 106)
+ymm_4
+  GHz  cycles/iteration   runs
+  0.6             10.72     87
+  0.8             12.07   1466
+  1.0             12.07     49
+  1.2             12.07     25
+  1.4             11.58     55
+  1.6             12.07    536
+  1.8             12.07    344
+  2.0             12.07   2654
+  2.2             12.07    125
+  2.4             12.07   6359

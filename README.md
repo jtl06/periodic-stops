@@ -74,6 +74,20 @@ This test does not work on Zen 4. Its `ymm_0` already takes 8.4 cycles and its `
 
 `data/gaps.py` prints the server numbers from 600 recordings of each loop.
 
+## Clock speed, heat and power
+
+The stops take the same number of cycles at any clock speed. `clock.cpp` measures this without changing any settings, because the clock is low after a short sleep and goes up with work:
+
+| | Clock speed | Cycles per iteration |
+|---|---|---:|
+| Alder Lake, `ymm_4` | 1.8 to 4.8 GHz | 10.6 to 10.7 |
+| Alder Lake, `ymm_4_fp` (no stops) | 1.6 to 4.6 GHz | 8.1 to 8.2 |
+| Ice Lake server, `zmm_0` | 0.6 to 2.4 GHz | 14.3 to 14.4 |
+
+The two reads of the cycle counter are included, so the numbers are slightly higher than in the other table.
+
+So this is not the usual throttling, which lowers the clock when the chip gets too hot or uses too much power. A core uses little power at a low clock, and the stops are the same there. On the servers, twelve busy cores gave the same results as one. The temperature was not measured.
+
 ## In real code
 
 Real loops hit the limit too, but not many. On the Alder Lake P-core, 719 hot loops from open-source libraries were run with the counters below, each alone and with its data in the L1 cache. In 21 of them (3 %), at least 10 % of the cycles are empty, in stretches that come every 60 to 96 cycles and last at least 7. No other loop with that many empty cycles comes close to this rhythm. All 21 run at license 1. Some examples:
@@ -200,4 +214,5 @@ It is not the [throttling during license changes](https://arxiv.org/abs/2106.050
 * On Sapphire and Emerald Rapids the time between long stops is not far from 1,024 cycles, but a fixed period is not proven.
 * Close to the limit, some loops stop and slightly heavier ones do not. The reason is unknown.
 * Real loops were measured on Alder Lake only.
+* Clock speeds were tested on Alder Lake and Ice Lake only. One of 53 runs of `ymm_4` on Ice Lake took 12 cycles instead of 8, for an unknown reason (`data/clock-speed.txt`).
 * The events are for Intel cores of these generations.
