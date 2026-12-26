@@ -29,6 +29,29 @@ ymm_4_fp       16     17               8.02
 
 The likely reason is the power license. An Intel core has a few of these levels. Heavier instructions make it ask for a higher one, which prepares the core for a higher peak current, sometimes at a lower clock. The counters show that `ymm_4` runs at license 1 and `ymm_4_fp` at license 3. So the integer loop stays at a low license with a low limit and gets stopped, while the floating-point instruction brings a higher license with [more room](#the-limit-at-each-license).
 
+## A simpler example
+
+`simple.cpp` is a short program in plain C++, without assembly, for Ice Lake servers. Each test does 16 512-bit multiply-adds per iteration, and only the number that read from memory changes. The core can start two multiply-adds and two loads per cycle, so each test should take 8 cycles:
+
+```
+g++ -O3 -march=native simple.cpp -o simple && ./simple
+```
+
+Xeon Gold 6314U:
+
+```
+loads     cycles   multiply-adds             loads         empty
+                       per cycle         per cycle        cycles
+    0       8.00              2.00             0.00             0%
+    4       8.00              2.00             0.50             0%
+    8       8.00              2.00             1.00             0%
+   10       9.08              1.76             1.10             8%
+   12      10.67              1.50             1.12            21%
+   16      14.23              1.12             1.12            37%
+```
+
+The loads never get past 1.12 per cycle, which is 144 in 128 cycles. Multiply-adds alone reach two per cycle, so on Ice Lake this limits loads, not arithmetic. The program reads the processor's cycle counters, so it needs AVX-512 and access to `perf` events.
+
 ## What it looks like
 
 Sapphire and Emerald Rapids run at or close to full speed for about 1,000 cycles, then stop:
